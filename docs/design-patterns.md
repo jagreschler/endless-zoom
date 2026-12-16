@@ -4,7 +4,9 @@
 
 A command is a verb class with one `call` method and keyword arguments.
 
-`RenderZoom` writes the MP4. File: `src/endless_zoom/commands/render_zoom.py`.
+`RenderZoom` writes a two-image MP4. File: `src/endless_zoom/commands/render_zoom.py`.
+
+`RenderChain` writes a looping chain MP4. File: `src/endless_zoom/commands/render_chain.py`.
 
 `EncodeMp4` pipes frames to ffmpeg. File: `src/endless_zoom/commands/encode_mp4.py`.
 
@@ -19,6 +21,12 @@ A query answers a question and leaves the files alone.
 `FrameCount` returns how many frames to draw. File: `src/endless_zoom/queries/frame_count.py`.
 
 `PlacementIssue` returns a problem sentence, or nothing when the placement fits. File: `src/endless_zoom/queries/placement_issue.py`.
+
+`ChainStep` returns which hop a frame is on, and how far through that hop it is. File: `src/endless_zoom/queries/chain_step.py`.
+
+`ChainFrame` returns one frame of the looping chain. File: `src/endless_zoom/queries/chain_frame.py`.
+
+`ProjectFile` returns the pictures and placements from a project file. File: `src/endless_zoom/queries/project_file.py`.
 
 ## Null Object
 
@@ -38,7 +46,7 @@ File: `src/endless_zoom/queries/encoder_choice.py`.
 
 ## Thin entry
 
-The CLI reads arguments and calls `RenderZoom`.
+The CLI reads arguments and calls `RenderZoom` or `RenderChain`.
 
 It catches `ZoomError`, prints the message, and exits 1.
 
