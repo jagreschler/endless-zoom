@@ -24,7 +24,7 @@ Run `pytest` to check the rules.
 
 `--reverse` lists new pictures from last to first.
 
-Picture names sort so `frame2` comes before `frame10`.
+Name files with zero-padded numbers (frame001, frame002) so they sort in order.
 
 The command keeps pictures you already listed, in that order, and adds new ones at the end.
 

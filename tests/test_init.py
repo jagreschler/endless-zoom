@@ -20,26 +20,34 @@ def names(project):
     return found
 
 
-def test_a_new_project_lists_the_pictures_in_natural_order(tmp_path):
-    save_png(tmp_path / "frame10.png")
-    save_png(tmp_path / "frame2.png")
-    save_png(tmp_path / "frame1.PNG")
+def test_a_new_project_lists_the_pictures_in_filename_order(tmp_path):
+    save_png(tmp_path / "frame010.png")
+    save_png(tmp_path / "frame002.png")
+    save_png(tmp_path / "frame001.PNG")
     (tmp_path / "notes.txt").write_text("not a picture")
     nested = tmp_path / "nested"
     nested.mkdir()
-    save_png(nested / "frame0.png")
+    save_png(nested / "frame000.png")
     main(["init", str(tmp_path)])
     project = tmp_path / "project.json"
-    assert names(project) == ["frame1.PNG", "frame2.png", "frame10.png"]
+    assert names(project) == ["frame001.PNG", "frame002.png", "frame010.png"]
     assert "scale" not in json.loads(project.read_text())["images"][0]
 
 
-def test_reverse_lists_new_pictures_from_last_to_first(tmp_path):
+def test_filenames_sort_as_plain_text(tmp_path):
     save_png(tmp_path / "frame10.png")
     save_png(tmp_path / "frame2.png")
     save_png(tmp_path / "frame1.png")
+    main(["init", str(tmp_path)])
+    assert names(tmp_path / "project.json") == ["frame1.png", "frame10.png", "frame2.png"]
+
+
+def test_reverse_lists_new_pictures_from_last_to_first(tmp_path):
+    save_png(tmp_path / "frame010.png")
+    save_png(tmp_path / "frame002.png")
+    save_png(tmp_path / "frame001.png")
     main(["init", str(tmp_path), "--reverse"])
-    assert names(tmp_path / "project.json") == ["frame10.png", "frame2.png", "frame1.png"]
+    assert names(tmp_path / "project.json") == ["frame010.png", "frame002.png", "frame001.png"]
 
 
 def test_running_init_again_writes_the_same_file(tmp_path):
@@ -53,9 +61,9 @@ def test_running_init_again_writes_the_same_file(tmp_path):
 
 
 def test_an_existing_project_keeps_its_order_and_placements(tmp_path):
-    save_png(tmp_path / "frame1.png")
-    save_png(tmp_path / "frame2.png")
-    save_png(tmp_path / "frame10.png")
+    save_png(tmp_path / "frame001.png")
+    save_png(tmp_path / "frame002.png")
+    save_png(tmp_path / "frame010.png")
     project = tmp_path / "project.json"
     project.write_text(
         json.dumps(
@@ -63,13 +71,13 @@ def test_an_existing_project_keeps_its_order_and_placements(tmp_path):
                 "title": "keep",
                 "images": [
                     {
-                        "path": "frame10.png",
+                        "path": "frame010.png",
                         "scale": 0.4,
                         "center_x": 0.2,
                         "center_y": 0.3,
                         "note": "edited",
                     },
-                    {"path": "frame1.png", "scale": 0.5, "center_x": 0.6, "center_y": 0.7},
+                    {"path": "frame001.png", "scale": 0.5, "center_x": 0.6, "center_y": 0.7},
                     {"path": "gone.png", "scale": 0.4, "center_x": 0.5, "center_y": 0.5},
                 ],
             }
@@ -81,7 +89,7 @@ def test_an_existing_project_keeps_its_order_and_placements(tmp_path):
     assert data["images"][0]["note"] == "edited"
     assert data["images"][0]["scale"] == 0.4
     assert data["images"][0]["center_x"] == 0.2
-    assert names(project) == ["frame10.png", "frame1.png", "frame2.png"]
+    assert names(project) == ["frame010.png", "frame001.png", "frame002.png"]
 
 
 def test_a_folder_needs_at_least_two_pictures(tmp_path, capsys):
