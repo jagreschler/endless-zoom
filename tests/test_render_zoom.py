@@ -20,6 +20,7 @@ def render(tmp_path, scale="0.5", center_x="0.5", center_y="0.5", duration="0.5"
     write_image(inner, (16, 16), (10, 10, 200))
     main(
         [
+            "zoom",
             str(outer),
             str(inner),
             "--scale",
@@ -107,6 +108,7 @@ def test_scale_is_required(tmp_path):
     with pytest.raises(SystemExit) as caught:
         main(
             [
+                "zoom",
                 str(outer),
                 str(inner),
                 "--center-x",

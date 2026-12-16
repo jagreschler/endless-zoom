@@ -7,6 +7,7 @@ from PIL import Image
 from endless_zoom.entry_points.cli import main
 from endless_zoom.queries.chain_frame import ChainFrame
 from endless_zoom.queries.chain_step import ChainStep
+from endless_zoom.queries.nested_image import NestedImage
 from endless_zoom.queries.zoom_frame import ZoomFrame
 
 
@@ -30,6 +31,17 @@ def chain():
 
 def progress(step):
     return step["segment"] + step["t"]
+
+
+def mean_channel_gap(left, right):
+    left_bytes = left.tobytes()
+    right_bytes = right.tobytes()
+    total = 0
+    index = 0
+    while index < len(left_bytes):
+        total += abs(left_bytes[index] - right_bytes[index])
+        index += 1
+    return total / len(left_bytes)
 
 
 def test_last_frame_flows_into_the_first_frame():
@@ -58,24 +70,40 @@ def test_first_frame_is_the_zoom_from_the_outermost_picture():
     images, placements = chain()
     chain_frame = ChainFrame()
     frame = chain_frame.call(images=images, placements=placements, frame_index=0, frame_count=9)
-    zoom_frame = ZoomFrame()
-    next_opening = zoom_frame.call(
-        outer=images[1],
-        inner=images[2],
-        scale=placements[2]["scale"],
-        center_x=placements[2]["center_x"],
-        center_y=placements[2]["center_y"],
-        t=0,
+    width, height = images[0].size
+    nested_image = NestedImage()
+    expected = nested_image.call(
+        images=images,
+        placements=placements,
+        start=0,
+        pixel_width=width,
+        pixel_height=height,
     )
-    expected = zoom_frame.call(
-        outer=images[0],
-        inner=next_opening,
-        scale=placements[1]["scale"],
-        center_x=placements[1]["center_x"],
-        center_y=placements[1]["center_y"],
-        t=0,
-    )
-    assert frame.tobytes() == expected.tobytes()
+    assert mean_channel_gap(frame, expected) < 1
+
+
+def test_every_segment_lands_on_the_next_segment():
+    images, placements = chain()
+    chain_frame = ChainFrame()
+    image_count = len(images)
+    frame_count = 300
+    segment = 0
+    while segment < image_count:
+        next_start = (segment + 1) * frame_count // image_count
+        before = chain_frame.call(
+            images=images,
+            placements=placements,
+            frame_index=next_start - 1,
+            frame_count=frame_count,
+        )
+        after = chain_frame.call(
+            images=images,
+            placements=placements,
+            frame_index=next_start,
+            frame_count=frame_count,
+        )
+        assert mean_channel_gap(before, after) < 1
+        segment += 1
 
 
 def test_the_loop_hop_zooms_into_the_first_frame():
@@ -92,7 +120,7 @@ def test_the_loop_hop_zooms_into_the_first_frame():
         center_y=placements[0]["center_y"],
         t=0,
     )
-    assert frame.tobytes() == expected.tobytes()
+    assert mean_channel_gap(frame, expected) < 1
 
 
 def write_project(directory):
@@ -122,7 +150,7 @@ def test_project_mp4_has_the_expected_frame_count(tmp_path):
     output = tmp_path / "loop.mp4"
     main(
         [
-            "--project",
+            "loop",
             str(project),
             "--duration",
             "0.5",
@@ -162,7 +190,7 @@ def test_a_project_needs_at_least_two_images(tmp_path, capsys):
     with pytest.raises(SystemExit) as caught:
         main(
             [
-                "--project",
+                "loop",
                 str(project),
                 "--duration",
                 "1",

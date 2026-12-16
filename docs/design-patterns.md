@@ -26,6 +26,8 @@ A query answers a question and leaves the files alone.
 
 `ChainFrame` returns one frame of the looping chain. File: `src/endless_zoom/queries/chain_frame.py`.
 
+`NestedImage` returns a picture with the rest of the chain drawn inside it. File: `src/endless_zoom/queries/nested_image.py`.
+
 `ProjectFile` returns the pictures and placements from a project file. File: `src/endless_zoom/queries/project_file.py`.
 
 ## Null Object

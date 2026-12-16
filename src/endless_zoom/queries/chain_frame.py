@@ -1,4 +1,5 @@
 from endless_zoom.queries.chain_step import ChainStep
+from endless_zoom.queries.nested_image import NestedImage
 from endless_zoom.queries.zoom_frame import ZoomFrame
 
 
@@ -14,37 +15,16 @@ class ChainFrame:
         image_count = len(images)
         inner_index = (segment + 1) % image_count
         inner_place = placements[inner_index]
+        width, height = images[segment].size
+        nested_image = NestedImage()
+        nested = nested_image.call(
+            images=images,
+            placements=placements,
+            start=inner_index,
+            pixel_width=width,
+            pixel_height=height,
+        )
         zoom_frame = ZoomFrame()
-        if inner_index == 0:
-            following_place = placements[2 % image_count]
-            following = zoom_frame.call(
-                outer=images[1],
-                inner=images[2 % image_count],
-                scale=following_place["scale"],
-                center_x=following_place["center_x"],
-                center_y=following_place["center_y"],
-                t=0,
-            )
-            first_place = placements[1]
-            nested = zoom_frame.call(
-                outer=images[0],
-                inner=following,
-                scale=first_place["scale"],
-                center_x=first_place["center_x"],
-                center_y=first_place["center_y"],
-                t=0,
-            )
-        else:
-            grandchild_index = (inner_index + 1) % image_count
-            grandchild_place = placements[grandchild_index]
-            nested = zoom_frame.call(
-                outer=images[inner_index],
-                inner=images[grandchild_index],
-                scale=grandchild_place["scale"],
-                center_x=grandchild_place["center_x"],
-                center_y=grandchild_place["center_y"],
-                t=0,
-            )
         frame = zoom_frame.call(
             outer=images[segment],
             inner=nested,

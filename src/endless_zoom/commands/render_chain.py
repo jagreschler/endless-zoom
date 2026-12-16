@@ -18,7 +18,6 @@ class RenderChain:
             raise ZoomError("duration times fps must be a whole number of at least 2")
 
         images = []
-        placements = []
         placement_issue = PlacementIssue()
         for entry in entries:
             problem = placement_issue.call(
@@ -28,13 +27,6 @@ class RenderChain:
             )
             if problem is not None:
                 raise ZoomError(problem)
-            placements.append(
-                {
-                    "scale": entry["scale"],
-                    "center_x": entry["center_x"],
-                    "center_y": entry["center_y"],
-                }
-            )
             try:
                 with Image.open(entry["path"]) as opened:
                     image = opened.convert("RGB")
@@ -55,7 +47,7 @@ class RenderChain:
             for index in range(count):
                 frame = chain_frame.call(
                     images=images,
-                    placements=placements,
+                    placements=entries,
                     frame_index=index,
                     frame_count=count,
                 )

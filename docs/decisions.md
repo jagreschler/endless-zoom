@@ -92,9 +92,11 @@ The frame after the last frame is the first frame, and the step across that join
 
 The two-image command still uses `i / (frame count - 1)` and ends on the inner picture.
 
-Each hop zooms from the current picture into the next picture as that next picture looks when its own zoom starts.
+Each hop zooms from the current picture into the next picture with the rest of the chain already drawn inside it.
 
-The hop back to the first picture zooms into the first frame, so the video lands on the frame it started with.
+That nest keeps going, wrapping around the list, until the next picture would be smaller than one pixel.
+
+The hop back to the first picture uses that same nest. There is no separate rule for the join.
 
 Frames are still drawn one at a time.
 

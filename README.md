@@ -14,11 +14,11 @@ Run `pip install -e ".[test]"`.
 
 Run `pytest` to check the rules.
 
-## Project command
+## Loop command
 
-`endless-zoom --project FILE` reads a chain of pictures and writes one looping zoom MP4.
+`endless-zoom loop PROJECT` reads a chain of pictures and writes one looping zoom MP4.
 
-`--project` sets the path of the project file.
+`PROJECT` is the path of the project file.
 
 `--duration` sets how many seconds one trip around the chain lasts.
 
@@ -46,7 +46,7 @@ Every picture must be the same even width and height as the first picture.
 
 ## Project example
 
-`endless-zoom --project chain.json --duration 6 --fps 30 --output loop.mp4`
+`endless-zoom loop chain.json --duration 6 --fps 30 --output loop.mp4`
 
 ```json
 {
@@ -58,9 +58,9 @@ Every picture must be the same even width and height as the first picture.
 }
 ```
 
-## Two-image command
+## Zoom command
 
-`endless-zoom` reads an outer image and an inner image and writes a zoom MP4.
+`endless-zoom zoom OUTER INNER` reads an outer image and an inner image and writes a zoom MP4.
 
 `OUTER` is the path of the picture the zoom starts on.
 
@@ -80,7 +80,7 @@ Every picture must be the same even width and height as the first picture.
 
 ## Example
 
-`endless-zoom outer.png inner.png --scale 0.4 --center-x 0.5 --center-y 0.5 --duration 4 --fps 30 --output zoom.mp4`
+`endless-zoom zoom outer.png inner.png --scale 0.4 --center-x 0.5 --center-y 0.5 --duration 4 --fps 30 --output zoom.mp4`
 
 ## Rules
 
