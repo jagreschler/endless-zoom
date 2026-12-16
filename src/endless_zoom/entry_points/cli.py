@@ -1,6 +1,7 @@
 import argparse
 import sys
 
+from endless_zoom.commands.align_project import AlignProject
 from endless_zoom.commands.render_chain import RenderChain
 from endless_zoom.commands.render_zoom import RenderZoom
 from endless_zoom.errors.zoom_error import ZoomError
@@ -26,8 +27,15 @@ def main(argv=None):
     loop.add_argument("--fps", type=int, required=True)
     loop.add_argument("--output", required=True)
 
+    align = subparsers.add_parser("align")
+    align.add_argument("project")
+
     args = parser.parse_args(argv)
     try:
+        if args.command == "align":
+            align_project = AlignProject()
+            align_project.call(project_path=args.project)
+            return
         if args.command == "loop":
             render_chain = RenderChain()
             render_chain.call(

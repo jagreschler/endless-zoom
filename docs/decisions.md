@@ -102,8 +102,24 @@ Frames are still drawn one at a time.
 
 The nested picture for each hop is drawn once, before those frames, because it does not change during a hop.
 
-## Alignment comes later
+## Align writes the placement
 
-The scale and center are still written by hand.
+`endless-zoom align` looks at each picture and the picture it sits inside.
 
-Finding that spot with OpenCV, a crossfade, and a folder command come later.
+It matches ORB features with a Hamming distance and a ratio test, then fits a scale, a turn, and a shift with RANSAC.
+
+A turn of more than 3 degrees, or fewer than 20 inliers, is an error that names both pictures.
+
+The command writes `scale`, `center_x`, and `center_y` back into the project file and leaves every other key alone.
+
+Running it again writes the same file.
+
+## A soft edge while the next picture is still small
+
+The pasted picture fades in across a thin band at its edge, so a redrawn center does not meet the outer picture on a hard cut.
+
+The band is at most 12 percent of the pasted picture, and it is never wider than the outer picture still showing around it.
+
+When the paste fills the frame, that band is gone, so the end of a hop is the same picture the next hop starts on.
+
+A folder of pictures, without a project file, comes later.

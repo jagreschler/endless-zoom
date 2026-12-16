@@ -58,6 +58,18 @@ Every picture must be the same even width and height as the first picture.
 }
 ```
 
+## Align command
+
+`endless-zoom align PROJECT` finds where each picture sits inside the previous one and writes that into the project file.
+
+`PROJECT` is the path of the project file.
+
+The first picture is matched inside the last picture, so the loop has a placement too.
+
+A match that is turned, or that does not share enough detail, prints an error naming both pictures and exits 1.
+
+Running the command again leaves the file as it is.
+
 ## Zoom command
 
 `endless-zoom zoom OUTER INNER` reads an outer image and an inner image and writes a zoom MP4.

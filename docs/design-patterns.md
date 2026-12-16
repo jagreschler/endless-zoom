@@ -10,6 +10,8 @@ A command is a verb class with one `call` method and keyword arguments.
 
 `EncodeMp4` pipes frames to ffmpeg. File: `src/endless_zoom/commands/encode_mp4.py`.
 
+`AlignProject` writes scale and center back into the project file. File: `src/endless_zoom/commands/align_project.py`.
+
 ## Query
 
 A query answers a question and leaves the files alone.
@@ -30,6 +32,10 @@ A query answers a question and leaves the files alone.
 
 `ProjectFile` returns the pictures and placements from a project file. File: `src/endless_zoom/queries/project_file.py`.
 
+`PairPlacement` returns the scale and center of one picture inside another. File: `src/endless_zoom/queries/pair_placement.py`.
+
+`FeatherMask` returns the soft edge for a pasted picture. File: `src/endless_zoom/queries/feather_mask.py`.
+
 ## Null Object
 
 `MissingEncoder` has the same `call` as `EncodeMp4`.
@@ -48,7 +54,7 @@ File: `src/endless_zoom/queries/encoder_choice.py`.
 
 ## Thin entry
 
-The CLI reads arguments and calls `RenderZoom` or `RenderChain`.
+The CLI reads arguments and calls `RenderZoom`, `RenderChain`, or `AlignProject`.
 
 It catches `ZoomError`, prints the message, and exits 1.
 
@@ -57,5 +63,7 @@ Files: `src/endless_zoom/entry_points/cli.py`, `src/endless_zoom/errors/zoom_err
 ## Desired state
 
 Rendering the same inputs to the same path overwrites that MP4.
+
+Aligning the same project again writes the same JSON.
 
 The release workflow stops when tag `v0.<PR number>.0` is already on the remote.

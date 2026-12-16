@@ -4,7 +4,7 @@ Zoom from an outer image into an inner image and write an MP4. Code: `src/endles
 
 Exponential crop from the whole outer image to the inner rectangle. Code: `src/endless_zoom/queries/view_geometry.py`. Test: `tests/test_view_geometry.py`.
 
-Build one frame by scaling a fractional crop of the outer image and pasting the inner image. Code: `src/endless_zoom/queries/zoom_frame.py`. Test: `tests/test_zoom_frame.py`.
+Build one frame by scaling a fractional crop of the outer image and pasting the inner image with a soft edge. Code: `src/endless_zoom/queries/zoom_frame.py`, `src/endless_zoom/queries/feather_mask.py`. Test: `tests/test_zoom_frame.py`, `tests/test_chain.py`.
 
 Keep the crop center moving one way from frame to frame. Code: `src/endless_zoom/queries/view_geometry.py`. Test: `tests/test_view_geometry.py`.
 
@@ -14,6 +14,8 @@ Exit when ffmpeg is missing. Code: `src/endless_zoom/commands/missing_encoder.py
 
 Zoom through a chain and loop back to the first picture. Code: `src/endless_zoom/commands/render_chain.py`, `src/endless_zoom/queries/chain_frame.py`, `src/endless_zoom/queries/chain_step.py`, `src/endless_zoom/queries/nested_image.py`, `src/endless_zoom/queries/project_file.py`. Test: `tests/test_chain.py`.
 
-Read the command line and call the render command. Code: `src/endless_zoom/entry_points/cli.py`. Test: `tests/test_render_zoom.py`, `tests/test_chain.py`.
+Read the command line and call the render or align command. Code: `src/endless_zoom/entry_points/cli.py`. Test: `tests/test_render_zoom.py`, `tests/test_chain.py`, `tests/test_align.py`.
+
+Write each picture's scale and center into the project file from feature matches. Code: `src/endless_zoom/commands/align_project.py`, `src/endless_zoom/queries/pair_placement.py`. Test: `tests/test_align.py`.
 
 On merge to main, set version `0.<PR number>.0` and publish tag `v0.<PR number>.0`. Code: `.github/workflows/release.yml`, `.github/scripts/release.py`. Test: `tests/test_release.py`.
