@@ -2,7 +2,7 @@ import argparse
 import sys
 
 from endless_zoom.commands.render_zoom import RenderZoom
-from endless_zoom.zoom_error import ZoomError
+from endless_zoom.errors.zoom_error import ZoomError
 
 
 def main(argv=None):

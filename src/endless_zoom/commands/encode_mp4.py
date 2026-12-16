@@ -1,7 +1,7 @@
 import subprocess
 from pathlib import Path
 
-from endless_zoom.zoom_error import ZoomError
+from endless_zoom.errors.zoom_error import ZoomError
 
 
 class EncodeMp4:
@@ -43,8 +43,7 @@ class EncodeMp4:
         message = ""
         try:
             for frame in frames:
-                rgb = frame.convert("RGB")
-                process.stdin.write(rgb.tobytes())
+                process.stdin.write(frame.tobytes())
         except BrokenPipeError:
             message = "ffmpeg closed the pipe"
         finally:

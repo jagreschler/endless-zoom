@@ -42,7 +42,7 @@ The CLI reads arguments and calls `RenderZoom`.
 
 It catches `ZoomError`, prints the message, and exits 1.
 
-Files: `src/endless_zoom/entry_points/cli.py`, `src/endless_zoom/zoom_error.py`.
+Files: `src/endless_zoom/entry_points/cli.py`, `src/endless_zoom/errors/zoom_error.py`.
 
 ## Desired state
 

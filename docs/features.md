@@ -10,7 +10,7 @@ Keep the crop center moving one way from frame to frame. Code: `src/endless_zoom
 
 Pipe frames to ffmpeg as H.264 yuv420p. Code: `src/endless_zoom/commands/encode_mp4.py`. Test: `tests/test_render_zoom.py`.
 
-Exit when ffmpeg is missing. Code: `src/endless_zoom/commands/missing_encoder.py`, `src/endless_zoom/zoom_error.py`, `src/endless_zoom/entry_points/cli.py`. Test: `tests/test_render_zoom.py`.
+Exit when ffmpeg is missing. Code: `src/endless_zoom/commands/missing_encoder.py`, `src/endless_zoom/errors/zoom_error.py`, `src/endless_zoom/entry_points/cli.py`. Test: `tests/test_render_zoom.py`.
 
 Read the command line and call the render command. Code: `src/endless_zoom/entry_points/cli.py`. Test: `tests/test_render_zoom.py`.
 

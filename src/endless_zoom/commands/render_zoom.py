@@ -4,7 +4,7 @@ from endless_zoom.queries.encoder_choice import EncoderChoice
 from endless_zoom.queries.frame_count import FrameCount
 from endless_zoom.queries.placement_issue import PlacementIssue
 from endless_zoom.queries.zoom_frame import ZoomFrame
-from endless_zoom.zoom_error import ZoomError
+from endless_zoom.errors.zoom_error import ZoomError
 
 
 class RenderZoom:

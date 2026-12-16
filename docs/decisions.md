@@ -58,7 +58,7 @@ Frame `i` uses `t = i / (frame count - 1)`.
 
 `MissingEncoder` raises `ZoomError` with `ffmpeg is not installed`.
 
-Commands and queries raise `ZoomError` and do not exit. The CLI prints the message and exits 1. File: `src/endless_zoom/zoom_error.py`.
+Commands and queries raise `ZoomError` and do not exit. The CLI prints the message and exits 1. File: `src/endless_zoom/errors/zoom_error.py`.
 
 ## The release tag matches the version in the file
 

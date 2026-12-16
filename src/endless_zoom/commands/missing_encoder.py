@@ -1,4 +1,4 @@
-from endless_zoom.zoom_error import ZoomError
+from endless_zoom.errors.zoom_error import ZoomError
 
 
 class MissingEncoder:
