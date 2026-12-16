@@ -3,24 +3,19 @@ import os
 from pathlib import Path
 
 from endless_zoom.errors.zoom_error import ZoomError
+from endless_zoom.queries.existing_project import ExistingProject
 from endless_zoom.queries.folder_images import FolderImages
+from endless_zoom.queries.project_path import ProjectPath
 
 
 class InitProject:
     def call(self, folder, project_path, reverse):
+        project_path_query = ProjectPath()
+        project = project_path_query.call(folder=folder, name=project_path)
         folder_images = FolderImages()
         names = folder_images.call(folder=folder, reverse=reverse)
-        project = Path(project_path)
-        data = {"images": []}
-        if project.is_file():
-            try:
-                data = json.loads(project.read_text())
-            except (OSError, json.JSONDecodeError):
-                raise ZoomError("could not read the project file") from None
-            if isinstance(data, dict) is False:
-                raise ZoomError("could not read the project file")
-            if isinstance(data.get("images"), list) is False:
-                data["images"] = []
+        existing_project = ExistingProject()
+        data = existing_project.call(path=project)
         folder_root = Path(folder).resolve()
         project_root = project.parent.resolve()
         kept = []

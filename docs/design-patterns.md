@@ -36,6 +36,10 @@ A query answers a question and leaves the files alone.
 
 `FolderImages` returns the picture names in one folder. File: `src/endless_zoom/queries/folder_images.py`.
 
+`ExistingProject` returns the project data, or an empty image list when the file is missing. File: `src/endless_zoom/queries/existing_project.py`.
+
+`ProjectPath` returns the project file path. A plain name sits inside the folder. File: `src/endless_zoom/queries/project_path.py`.
+
 `NaturalOrder` returns the pieces of a filename so `frame2` sorts before `frame10`. File: `src/endless_zoom/queries/natural_order.py`.
 
 `ProjectFile` returns the pictures and placements from a project file. File: `src/endless_zoom/queries/project_file.py`.
@@ -47,6 +51,8 @@ A query answers a question and leaves the files alone.
 ## Null Object
 
 `FeatherMask` returns a fully opaque mask when the fade width is under one pixel. `ZoomFrame` always pastes with that mask.
+
+`ExistingProject` returns `{"images": []}` when the project file is missing. `InitProject` always merges into that data.
 
 `MissingEncoder` has the same `call` as `EncodeMp4`.
 

@@ -1,6 +1,5 @@
 import argparse
 import sys
-from pathlib import Path
 
 from endless_zoom.commands.align_project import AlignProject
 from endless_zoom.commands.init_project import InitProject
@@ -35,18 +34,15 @@ def main(argv=None):
     init = subparsers.add_parser("init")
     init.add_argument("folder")
     init.add_argument("--reverse", action="store_true")
-    init.add_argument("--project")
+    init.add_argument("--project", default="project.json")
 
     args = parser.parse_args(argv)
     try:
         if args.command == "init":
-            project_path = args.project
-            if project_path is None:
-                project_path = str(Path(args.folder) / "project.json")
             init_project = InitProject()
             init_project.call(
                 folder=args.folder,
-                project_path=project_path,
+                project_path=args.project,
                 reverse=args.reverse,
             )
             return
