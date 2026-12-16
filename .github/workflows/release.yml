@@ -1,0 +1,72 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tag the version that matches this pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          number="$(gh api "repos/${REPO}/commits/${SHA}/pulls" --jq '[.[] | select(.merged_at != null)][0].number')"
+          if [ "${number}" = "null" ] || [ -z "${number}" ]; then
+            number="$(git log -1 --format=%s | sed -n 's/^Merge pull request #\([0-9][0-9]*\).*/\1/p')"
+          fi
+          if [ -z "${number}" ]; then
+            echo "This push is not a merged pull request."
+            exit 0
+          fi
+          tag="v0.${number}.0"
+          if git ls-remote --tags origin "refs/tags/${tag}" | grep -q "refs/tags/${tag}$"; then
+            echo "${tag} already exists."
+            exit 0
+          fi
+          gh pr view "${number}" --json body,url --jq .body > pr-body.md
+          url="$(gh pr view "${number}" --json url --jq .url)"
+          python .github/scripts/release.py \
+            --pr-number "${number}" \
+            --pr-url "${url}" \
+            --body-file pr-body.md \
+            --pyproject pyproject.toml \
+            --notes-out release-notes.md
+          git add pyproject.toml
+          if git diff --cached --quiet; then
+            release_sha="$(git rev-parse HEAD)"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Set version to 0.${number}.0"
+            git push origin HEAD:main
+            release_sha="$(git rev-parse HEAD)"
+          fi
+          git tag "${tag}" "${release_sha}"
+          git push origin "${tag}"
+          gh release create "${tag}" \
+            --target "${release_sha}" \
+            --title "${tag}" \
+            --notes-file release-notes.md
