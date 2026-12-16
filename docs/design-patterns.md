@@ -30,13 +30,17 @@ A query answers a question and leaves the files alone.
 
 `NestedImage` returns a picture with the rest of the chain drawn inside it. File: `src/endless_zoom/queries/nested_image.py`.
 
+`ProjectImages` returns the picture list and each resolved path. File: `src/endless_zoom/queries/project_images.py`.
+
 `ProjectFile` returns the pictures and placements from a project file. File: `src/endless_zoom/queries/project_file.py`.
 
 `PairPlacement` returns the scale and center of one picture inside another. File: `src/endless_zoom/queries/pair_placement.py`.
 
-`FeatherMask` returns the soft edge for a pasted picture. File: `src/endless_zoom/queries/feather_mask.py`.
+`FeatherMask` returns the soft edge for a pasted picture, or a fully opaque mask when there is nothing to fade. File: `src/endless_zoom/queries/feather_mask.py`.
 
 ## Null Object
+
+`FeatherMask` returns a fully opaque mask when the fade width is under one pixel. `ZoomFrame` always pastes with that mask.
 
 `MissingEncoder` has the same `call` as `EncodeMp4`.
 

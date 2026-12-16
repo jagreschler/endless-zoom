@@ -16,6 +16,8 @@ Zoom through a chain and loop back to the first picture. Code: `src/endless_zoom
 
 Read the command line and call the render or align command. Code: `src/endless_zoom/entry_points/cli.py`. Test: `tests/test_render_zoom.py`, `tests/test_chain.py`, `tests/test_align.py`.
 
+Read a project file's picture list and resolve each path. Code: `src/endless_zoom/queries/project_images.py`. Test: `tests/test_chain.py`, `tests/test_align.py`.
+
 Write each picture's scale and center into the project file from feature matches. Code: `src/endless_zoom/commands/align_project.py`, `src/endless_zoom/queries/pair_placement.py`. Test: `tests/test_align.py`.
 
 On merge to main, set version `0.<PR number>.0` and publish tag `v0.<PR number>.0`. Code: `.github/workflows/release.yml`, `.github/scripts/release.py`. Test: `tests/test_release.py`.

@@ -96,6 +96,27 @@ def test_an_unrelated_pair_is_rejected(tmp_path, capsys):
     assert "two.png" in message
 
 
+def test_images_must_share_one_size(tmp_path, capsys):
+    save_rgb(tmp_path / "wide.png", texture(1)[:400, :400])
+    small = texture(1)[:200, :200]
+    save_rgb(tmp_path / "small.png", small)
+    project = tmp_path / "chain.json"
+    project.write_text(
+        json.dumps(
+            {
+                "images": [
+                    {"path": "wide.png", "scale": 0.4, "center_x": 0.5, "center_y": 0.5},
+                    {"path": "small.png", "scale": 0.4, "center_x": 0.5, "center_y": 0.5},
+                ]
+            }
+        )
+    )
+    with pytest.raises(SystemExit) as caught:
+        main(["align", str(project)])
+    assert caught.value.code == 1
+    assert "every image must match the first image's size" in capsys.readouterr().err
+
+
 def test_aligning_again_writes_the_same_project(tmp_path):
     outer = texture(9)
     inner = crop_resize(outer, 0.5, 0.5, 0.5)

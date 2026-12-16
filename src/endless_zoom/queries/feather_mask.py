@@ -4,8 +4,8 @@ from PIL import Image
 
 class FeatherMask:
     def call(self, width, height, feather):
-        if feather < 1 or width < 1 or height < 1:
-            return None
+        if feather < 1:
+            return Image.new("L", (width, height), 255)
         vertical = np.arange(height)
         horizontal = np.arange(width)
         from_edge_y = np.minimum(vertical, vertical[::-1]) + 0.5

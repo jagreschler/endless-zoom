@@ -110,7 +110,7 @@ It matches ORB features with a Hamming distance and a ratio test, then fits a sc
 
 A turn of more than 3 degrees, or fewer than 20 inliers, is an error that names both pictures.
 
-The command writes `scale`, `center_x`, and `center_y` back into the project file and leaves every other key alone.
+Every picture must be the same size. The command writes `scale`, `center_x`, and `center_y` back into the project file and leaves every other key alone.
 
 Running it again writes the same file.
 
