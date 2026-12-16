@@ -33,6 +33,24 @@ def progress(step):
     return step["segment"] + step["t"]
 
 
+def prepared(images, placements):
+    nested_image = NestedImage()
+    width, height = images[0].size
+    nested_images = []
+    start = 0
+    while start < len(images):
+        nested = nested_image.call(
+            images=images,
+            placements=placements,
+            start=start,
+            pixel_width=width,
+            pixel_height=height,
+        )
+        nested_images.append(nested)
+        start += 1
+    return nested_images
+
+
 def mean_channel_gap(left, right):
     left_bytes = left.tobytes()
     right_bytes = right.tobytes()
@@ -60,30 +78,43 @@ def test_last_frame_flows_into_the_first_frame():
 
 def test_the_frame_after_the_last_matches_the_first_frame():
     images, placements = chain()
+    nested_images = prepared(images, placements)
     chain_frame = ChainFrame()
-    first = chain_frame.call(images=images, placements=placements, frame_index=0, frame_count=9)
-    wrapped = chain_frame.call(images=images, placements=placements, frame_index=9, frame_count=9)
+    first = chain_frame.call(
+        images=images,
+        placements=placements,
+        nested_images=nested_images,
+        frame_index=0,
+        frame_count=9,
+    )
+    wrapped = chain_frame.call(
+        images=images,
+        placements=placements,
+        nested_images=nested_images,
+        frame_index=9,
+        frame_count=9,
+    )
     assert wrapped.tobytes() == first.tobytes()
 
 
 def test_first_frame_is_the_zoom_from_the_outermost_picture():
     images, placements = chain()
+    nested_images = prepared(images, placements)
     chain_frame = ChainFrame()
-    frame = chain_frame.call(images=images, placements=placements, frame_index=0, frame_count=9)
-    width, height = images[0].size
-    nested_image = NestedImage()
-    expected = nested_image.call(
+    frame = chain_frame.call(
         images=images,
         placements=placements,
-        start=0,
-        pixel_width=width,
-        pixel_height=height,
+        nested_images=nested_images,
+        frame_index=0,
+        frame_count=9,
     )
+    expected = nested_images[0]
     assert mean_channel_gap(frame, expected) < 1
 
 
 def test_every_segment_lands_on_the_next_segment():
     images, placements = chain()
+    nested_images = prepared(images, placements)
     chain_frame = ChainFrame()
     image_count = len(images)
     frame_count = 300
@@ -93,12 +124,14 @@ def test_every_segment_lands_on_the_next_segment():
         before = chain_frame.call(
             images=images,
             placements=placements,
+            nested_images=nested_images,
             frame_index=next_start - 1,
             frame_count=frame_count,
         )
         after = chain_frame.call(
             images=images,
             placements=placements,
+            nested_images=nested_images,
             frame_index=next_start,
             frame_count=frame_count,
         )
@@ -108,9 +141,22 @@ def test_every_segment_lands_on_the_next_segment():
 
 def test_the_loop_hop_zooms_into_the_first_frame():
     images, placements = chain()
+    nested_images = prepared(images, placements)
     chain_frame = ChainFrame()
-    first = chain_frame.call(images=images, placements=placements, frame_index=0, frame_count=9)
-    frame = chain_frame.call(images=images, placements=placements, frame_index=6, frame_count=9)
+    first = chain_frame.call(
+        images=images,
+        placements=placements,
+        nested_images=nested_images,
+        frame_index=0,
+        frame_count=9,
+    )
+    frame = chain_frame.call(
+        images=images,
+        placements=placements,
+        nested_images=nested_images,
+        frame_index=6,
+        frame_count=9,
+    )
     zoom_frame = ZoomFrame()
     expected = zoom_frame.call(
         outer=images[2],

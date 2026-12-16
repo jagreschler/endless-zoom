@@ -3,6 +3,7 @@ from PIL import Image
 from endless_zoom.queries.chain_frame import ChainFrame
 from endless_zoom.queries.encoder_choice import EncoderChoice
 from endless_zoom.queries.frame_count import FrameCount
+from endless_zoom.queries.nested_image import NestedImage
 from endless_zoom.queries.placement_issue import PlacementIssue
 from endless_zoom.queries.project_file import ProjectFile
 from endless_zoom.errors.zoom_error import ZoomError
@@ -41,6 +42,18 @@ class RenderChain:
             if image.size != (width, height):
                 raise ZoomError("every image must match the first image's size")
 
+        nested_image = NestedImage()
+        nested_images = []
+        for start in range(len(images)):
+            nested = nested_image.call(
+                images=images,
+                placements=entries,
+                start=start,
+                pixel_width=width,
+                pixel_height=height,
+            )
+            nested_images.append(nested)
+
         chain_frame = ChainFrame()
 
         def frames():
@@ -48,6 +61,7 @@ class RenderChain:
                 frame = chain_frame.call(
                     images=images,
                     placements=entries,
+                    nested_images=nested_images,
                     frame_index=index,
                     frame_count=count,
                 )

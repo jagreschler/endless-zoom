@@ -100,6 +100,8 @@ The hop back to the first picture uses that same nest. There is no separate rule
 
 Frames are still drawn one at a time.
 
+The nested picture for each hop is drawn once, before those frames, because it does not change during a hop.
+
 ## Alignment comes later
 
 The scale and center are still written by hand.
