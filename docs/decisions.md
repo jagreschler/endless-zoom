@@ -16,6 +16,8 @@ At `t = 1` the crop is the inner picture's rectangle.
 
 Between those times, each edge uses the same blend as the exponential size change, so the window slides onto that rectangle.
 
+The crop stays in fractional pixels. Pillow scales from that box directly. Rounding the box to whole pixels makes the view step backward when the window is small.
+
 ## The inner picture is pasted on every frame
 
 The outer picture is the background of each frame.
@@ -38,11 +40,9 @@ The view keeps that shape for the whole zoom.
 
 Width and height have to be even so yuv420p can store the frame.
 
-Frames are collected, then piped to ffmpeg as raw rgb24.
+Each frame is drawn and written to ffmpeg before the next frame is drawn.
 
 ffmpeg encodes them as H.264 yuv420p.
-
-Short clips fit in memory. A long chain can stream later.
 
 ## The frame count is duration times fps
 
@@ -56,7 +56,9 @@ Frame `i` uses `t = i / (frame count - 1)`.
 
 `RenderZoom` always calls `encoder.call`.
 
-`MissingEncoder` prints `ffmpeg is not installed` and exits 1.
+`MissingEncoder` raises `ZoomError` with `ffmpeg is not installed`.
+
+Commands and queries raise `ZoomError` and do not exit. The CLI prints the message and exits 1. File: `src/endless_zoom/zoom_error.py`.
 
 ## The release tag matches the version in the file
 

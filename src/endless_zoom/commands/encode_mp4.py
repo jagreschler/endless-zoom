@@ -1,6 +1,7 @@
 import subprocess
-import sys
 from pathlib import Path
+
+from endless_zoom.zoom_error import ZoomError
 
 
 class EncodeMp4:
@@ -43,9 +44,6 @@ class EncodeMp4:
         try:
             for frame in frames:
                 rgb = frame.convert("RGB")
-                if rgb.size != (width, height):
-                    message = "frame size does not match the outer image"
-                    break
                 process.stdin.write(rgb.tobytes())
         except BrokenPipeError:
             message = "ffmpeg closed the pipe"
@@ -57,10 +55,4 @@ class EncodeMp4:
         error = error_text.strip()
         code = process.wait()
         if message != "" or code != 0:
-            if message != "":
-                print(message, file=sys.stderr)
-            elif error != "":
-                print(error, file=sys.stderr)
-            else:
-                print("ffmpeg failed", file=sys.stderr)
-            raise SystemExit(1)
+            raise ZoomError(message or error or "ffmpeg failed")

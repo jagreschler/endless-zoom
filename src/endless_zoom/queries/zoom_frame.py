@@ -15,9 +15,7 @@ def round_box(box):
 
 class ZoomFrame:
     def call(self, outer, inner, scale, center_x, center_y, t):
-        outer_rgb = outer.convert("RGB")
-        inner_rgb = inner.convert("RGB")
-        width, height = outer_rgb.size
+        width, height = outer.size
         view_geometry = ViewGeometry()
         geometry = view_geometry.call(
             outer_width=width,
@@ -27,12 +25,11 @@ class ZoomFrame:
             center_y=center_y,
             t=t,
         )
-        crop = round_box(geometry["crop"])
+        crop = geometry["crop"]
         destination = round_box(geometry["dest"])
-        cropped = outer_rgb.crop(crop)
-        frame = cropped.resize((width, height), RESAMPLE)
+        frame = outer.resize((width, height), RESAMPLE, box=crop)
         destination_width = destination[2] - destination[0]
         destination_height = destination[3] - destination[1]
-        overlay = inner_rgb.resize((destination_width, destination_height), RESAMPLE)
+        overlay = inner.resize((destination_width, destination_height), RESAMPLE)
         frame.paste(overlay, (destination[0], destination[1]))
         return frame

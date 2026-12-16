@@ -1,7 +1,6 @@
-import sys
+from endless_zoom.zoom_error import ZoomError
 
 
 class MissingEncoder:
     def call(self, frames, output_path, fps, width, height):
-        print("ffmpeg is not installed", file=sys.stderr)
-        raise SystemExit(1)
+        raise ZoomError("ffmpeg is not installed")

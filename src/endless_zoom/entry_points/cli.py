@@ -2,6 +2,7 @@ import argparse
 import sys
 
 from endless_zoom.commands.render_zoom import RenderZoom
+from endless_zoom.zoom_error import ZoomError
 
 
 def main(argv=None):
@@ -16,16 +17,20 @@ def main(argv=None):
     parser.add_argument("--output", required=True)
     args = parser.parse_args(argv)
     render_zoom = RenderZoom()
-    render_zoom.call(
-        outer_path=args.outer,
-        inner_path=args.inner,
-        scale=args.scale,
-        center_x=args.center_x,
-        center_y=args.center_y,
-        duration=args.duration,
-        fps=args.fps,
-        output_path=args.output,
-    )
+    try:
+        render_zoom.call(
+            outer_path=args.outer,
+            inner_path=args.inner,
+            scale=args.scale,
+            center_x=args.center_x,
+            center_y=args.center_y,
+            duration=args.duration,
+            fps=args.fps,
+            output_path=args.output,
+        )
+    except ZoomError as error:
+        print(error.message, file=sys.stderr)
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

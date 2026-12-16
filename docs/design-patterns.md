@@ -40,7 +40,9 @@ File: `src/endless_zoom/queries/encoder_choice.py`.
 
 The CLI reads arguments and calls `RenderZoom`.
 
-File: `src/endless_zoom/entry_points/cli.py`.
+It catches `ZoomError`, prints the message, and exits 1.
+
+Files: `src/endless_zoom/entry_points/cli.py`, `src/endless_zoom/zoom_error.py`.
 
 ## Desired state
 
