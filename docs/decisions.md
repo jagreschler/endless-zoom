@@ -126,7 +126,9 @@ When the paste fills the frame, that band is gone, so the end of a hop is the sa
 
 `endless-zoom init` lists the pictures in one folder.
 
-Names sort in natural order, so `frame2` comes before `frame10`.
+Names sort as plain text. That is simpler than a natural sort.
+
+Pad the numbers in the filenames (`frame001`, `frame002`) so plain text order is the picture order.
 
 `--reverse` flips that order only for pictures that are not already in the file.
 

@@ -40,8 +40,6 @@ A query answers a question and leaves the files alone.
 
 `ProjectPath` returns the project file path. A plain name sits inside the folder. File: `src/endless_zoom/queries/project_path.py`.
 
-`NaturalOrder` returns the pieces of a filename so `frame2` sorts before `frame10`. File: `src/endless_zoom/queries/natural_order.py`.
-
 `ProjectFile` returns the pictures and placements from a project file. File: `src/endless_zoom/queries/project_file.py`.
 
 `PairPlacement` returns the scale and center of one picture inside another. File: `src/endless_zoom/queries/pair_placement.py`.
