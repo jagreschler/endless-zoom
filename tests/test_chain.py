@@ -37,8 +37,7 @@ def prepared(images, placements):
     nested_image = NestedImage()
     width, height = images[0].size
     nested_images = []
-    start = 0
-    while start < len(images):
+    for start in range(len(images)):
         nested = nested_image.call(
             images=images,
             placements=placements,
@@ -47,7 +46,6 @@ def prepared(images, placements):
             pixel_height=height,
         )
         nested_images.append(nested)
-        start += 1
     return nested_images
 
 
