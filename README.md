@@ -14,6 +14,26 @@ Run `pip install -e ".[test]"`.
 
 Run `pytest` to check the rules.
 
+## Init command
+
+`endless-zoom init FOLDER` writes a project file that lists the pictures in that folder.
+
+`FOLDER` is the folder of pictures.
+
+`--project` sets the project file to write. When you leave it out, the file is `project.json` inside the folder.
+
+`--reverse` lists new pictures from last to first.
+
+Picture names sort so `frame2` comes before `frame10`.
+
+The command keeps pictures you already listed, in that order, and adds new ones at the end.
+
+A picture that is no longer in the folder is removed.
+
+Running the command again leaves the file as it is.
+
+The folder needs at least 2 pictures.
+
 ## Loop command
 
 `endless-zoom loop PROJECT` reads a chain of pictures and writes one looping zoom MP4.

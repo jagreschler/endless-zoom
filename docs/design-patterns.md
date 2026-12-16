@@ -12,6 +12,8 @@ A command is a verb class with one `call` method and keyword arguments.
 
 `AlignProject` writes scale and center back into the project file. File: `src/endless_zoom/commands/align_project.py`.
 
+`InitProject` writes a project file from a folder of pictures. File: `src/endless_zoom/commands/init_project.py`.
+
 ## Query
 
 A query answers a question and leaves the files alone.
@@ -31,6 +33,10 @@ A query answers a question and leaves the files alone.
 `NestedImage` returns a picture with the rest of the chain drawn inside it. File: `src/endless_zoom/queries/nested_image.py`.
 
 `ProjectImages` returns the picture list and each resolved path. File: `src/endless_zoom/queries/project_images.py`.
+
+`FolderImages` returns the picture names in one folder. File: `src/endless_zoom/queries/folder_images.py`.
+
+`NaturalOrder` returns the pieces of a filename so `frame2` sorts before `frame10`. File: `src/endless_zoom/queries/natural_order.py`.
 
 `ProjectFile` returns the pictures and placements from a project file. File: `src/endless_zoom/queries/project_file.py`.
 
@@ -58,7 +64,7 @@ File: `src/endless_zoom/queries/encoder_choice.py`.
 
 ## Thin entry
 
-The CLI reads arguments and calls `RenderZoom`, `RenderChain`, or `AlignProject`.
+The CLI reads arguments and calls `RenderZoom`, `RenderChain`, `AlignProject`, or `InitProject`.
 
 It catches `ZoomError`, prints the message, and exits 1.
 
@@ -69,5 +75,7 @@ Files: `src/endless_zoom/entry_points/cli.py`, `src/endless_zoom/errors/zoom_err
 Rendering the same inputs to the same path overwrites that MP4.
 
 Aligning the same project again writes the same JSON.
+
+Initializing the same folder again writes the same project file.
 
 The release workflow stops when tag `v0.<PR number>.0` is already on the remote.
