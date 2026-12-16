@@ -122,4 +122,14 @@ The band is at most 12 percent of the pasted picture, and it is never wider than
 
 When the paste fills the frame, that band is gone, so the end of a hop is the same picture the next hop starts on.
 
-A folder of pictures, without a project file, comes later.
+## A folder becomes a project file
+
+`endless-zoom init` lists the pictures in one folder.
+
+Names sort in natural order, so `frame2` comes before `frame10`.
+
+`--reverse` flips that order only for pictures that are not already in the file.
+
+An existing project keeps its order and its keys. A picture that is no longer in the folder is removed. New pictures are added at the end.
+
+Running it again writes the same file.

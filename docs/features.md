@@ -14,7 +14,9 @@ Exit when ffmpeg is missing. Code: `src/endless_zoom/commands/missing_encoder.py
 
 Zoom through a chain and loop back to the first picture. Code: `src/endless_zoom/commands/render_chain.py`, `src/endless_zoom/queries/chain_frame.py`, `src/endless_zoom/queries/chain_step.py`, `src/endless_zoom/queries/nested_image.py`, `src/endless_zoom/queries/project_file.py`. Test: `tests/test_chain.py`.
 
-Read the command line and call the render or align command. Code: `src/endless_zoom/entry_points/cli.py`. Test: `tests/test_render_zoom.py`, `tests/test_chain.py`, `tests/test_align.py`.
+Read the command line and call the render, align, or init command. Code: `src/endless_zoom/entry_points/cli.py`. Test: `tests/test_render_zoom.py`, `tests/test_chain.py`, `tests/test_align.py`, `tests/test_init.py`.
+
+Build a project file from the pictures in a folder. Code: `src/endless_zoom/commands/init_project.py`, `src/endless_zoom/queries/folder_images.py`, `src/endless_zoom/queries/natural_order.py`, `src/endless_zoom/queries/existing_project.py`, `src/endless_zoom/queries/project_path.py`. Test: `tests/test_init.py`.
 
 Read a project file's picture list and resolve each path. Code: `src/endless_zoom/queries/project_images.py`. Test: `tests/test_chain.py`, `tests/test_align.py`.
 

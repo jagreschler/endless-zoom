@@ -2,6 +2,7 @@ import argparse
 import sys
 
 from endless_zoom.commands.align_project import AlignProject
+from endless_zoom.commands.init_project import InitProject
 from endless_zoom.commands.render_chain import RenderChain
 from endless_zoom.commands.render_zoom import RenderZoom
 from endless_zoom.errors.zoom_error import ZoomError
@@ -30,8 +31,21 @@ def main(argv=None):
     align = subparsers.add_parser("align")
     align.add_argument("project")
 
+    init = subparsers.add_parser("init")
+    init.add_argument("folder")
+    init.add_argument("--reverse", action="store_true")
+    init.add_argument("--project", default="project.json")
+
     args = parser.parse_args(argv)
     try:
+        if args.command == "init":
+            init_project = InitProject()
+            init_project.call(
+                folder=args.folder,
+                project_path=args.project,
+                reverse=args.reverse,
+            )
+            return
         if args.command == "align":
             align_project = AlignProject()
             align_project.call(project_path=args.project)
