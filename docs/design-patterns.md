@@ -1,0 +1,49 @@
+# Design patterns
+
+## Command
+
+A command is a verb class with one `call` method and keyword arguments.
+
+`RenderZoom` writes the MP4. File: `src/endless_zoom/commands/render_zoom.py`.
+
+`EncodeMp4` pipes frames to ffmpeg. File: `src/endless_zoom/commands/encode_mp4.py`.
+
+## Query
+
+A query answers a question and leaves the files alone.
+
+`ViewGeometry` returns the crop and the paste rectangle. File: `src/endless_zoom/queries/view_geometry.py`.
+
+`ZoomFrame` returns one picture. File: `src/endless_zoom/queries/zoom_frame.py`.
+
+`FrameCount` returns how many frames to draw. File: `src/endless_zoom/queries/frame_count.py`.
+
+`PlacementIssue` returns a problem sentence, or nothing when the placement fits. File: `src/endless_zoom/queries/placement_issue.py`.
+
+## Null Object
+
+`MissingEncoder` has the same `call` as `EncodeMp4`.
+
+`RenderZoom` does not check whether ffmpeg exists. It calls whichever object it was given.
+
+Files: `src/endless_zoom/commands/missing_encoder.py`, `src/endless_zoom/commands/encode_mp4.py`.
+
+## Factory
+
+`EncoderChoice` is the only place that branches on a missing ffmpeg.
+
+It returns `EncodeMp4` or `MissingEncoder`.
+
+File: `src/endless_zoom/queries/encoder_choice.py`.
+
+## Thin entry
+
+The CLI reads arguments and calls `RenderZoom`.
+
+File: `src/endless_zoom/entry_points/cli.py`.
+
+## Desired state
+
+Rendering the same inputs to the same path overwrites that MP4.
+
+The release workflow stops when tag `v0.<PR number>.0` is already on the remote.

@@ -1,0 +1,81 @@
+# Decisions
+
+## The zoom shrinks by a constant ratio
+
+Frame time `t` runs from 0 on the first frame to 1 on the last frame.
+
+The visible window's width is the outer width times `scale` to the power of `t`.
+
+That ratio is what makes the zoom feel like a steady speed.
+
+## The window starts on the whole outer picture
+
+At `t = 0` the crop is the full outer picture, even when the inner picture is off center.
+
+At `t = 1` the crop is the inner picture's rectangle.
+
+Between those times, each edge uses the same blend as the exponential size change, so the window slides onto that rectangle.
+
+## The inner picture is pasted on every frame
+
+The outer picture is the background of each frame.
+
+The real inner picture is pasted at the size and place it has in that view.
+
+On the first frame, that place is the scale and center you passed.
+
+On the last frame, the paste covers the frame, so the frame matches the inner picture fitted to the outer picture's size.
+
+## Scale uses both width and height
+
+`--scale` is one fraction for both axes.
+
+The inner picture is stretched to a rectangle that has the outer picture's shape.
+
+The view keeps that shape for the whole zoom.
+
+## The video frame is the outer picture's size
+
+Width and height have to be even so yuv420p can store the frame.
+
+Frames are collected, then piped to ffmpeg as raw rgb24.
+
+ffmpeg encodes them as H.264 yuv420p.
+
+Short clips fit in memory. A long chain can stream later.
+
+## The frame count is duration times fps
+
+That product has to land on a whole number of at least 2.
+
+Frame `i` uses `t = i / (frame count - 1)`.
+
+## A missing ffmpeg is a stand-in encoder
+
+`EncoderChoice` returns `EncodeMp4` or `MissingEncoder`.
+
+`RenderZoom` always calls `encoder.call`.
+
+`MissingEncoder` prints `ffmpeg is not installed` and exits 1.
+
+## The release tag matches the version in the file
+
+Merging a pull request into main runs the release workflow.
+
+The tag is `v0.<PR number>.0`.
+
+When the merge commit already has that version in `pyproject.toml`, the tag points at the merge commit.
+
+When it does not, the workflow commits only the version change and the tag points at that commit.
+
+The tagged tree's version and the tag are the same number.
+
+Release notes are the pull request section "What this does and why", plus the pull request link.
+
+This project does not use a `develop` branch. Feature branches start from `main`.
+
+## This pull request stops at two pictures
+
+The placement is the scale and center you pass in.
+
+Finding that spot with OpenCV, a crossfade, a chain of pictures, and a folder command come later.
