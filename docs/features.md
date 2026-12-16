@@ -12,6 +12,8 @@ Pipe frames to ffmpeg as H.264 yuv420p. Code: `src/endless_zoom/commands/encode_
 
 Exit when ffmpeg is missing. Code: `src/endless_zoom/commands/missing_encoder.py`, `src/endless_zoom/errors/zoom_error.py`, `src/endless_zoom/entry_points/cli.py`. Test: `tests/test_render_zoom.py`.
 
-Read the command line and call the render command. Code: `src/endless_zoom/entry_points/cli.py`. Test: `tests/test_render_zoom.py`.
+Zoom through a chain and loop back to the first picture. Code: `src/endless_zoom/commands/render_chain.py`, `src/endless_zoom/queries/chain_frame.py`, `src/endless_zoom/queries/chain_step.py`, `src/endless_zoom/queries/nested_image.py`, `src/endless_zoom/queries/project_file.py`. Test: `tests/test_chain.py`.
+
+Read the command line and call the render command. Code: `src/endless_zoom/entry_points/cli.py`. Test: `tests/test_render_zoom.py`, `tests/test_chain.py`.
 
 On merge to main, set version `0.<PR number>.0` and publish tag `v0.<PR number>.0`. Code: `.github/workflows/release.yml`, `.github/scripts/release.py`. Test: `tests/test_release.py`.

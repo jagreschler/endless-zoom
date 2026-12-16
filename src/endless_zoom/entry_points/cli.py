@@ -1,23 +1,43 @@
 import argparse
 import sys
 
+from endless_zoom.commands.render_chain import RenderChain
 from endless_zoom.commands.render_zoom import RenderZoom
 from endless_zoom.errors.zoom_error import ZoomError
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="endless-zoom")
-    parser.add_argument("outer", help="Path of the outer image.")
-    parser.add_argument("inner", help="Path of the inner image.")
-    parser.add_argument("--scale", type=float, required=True)
-    parser.add_argument("--center-x", type=float, required=True)
-    parser.add_argument("--center-y", type=float, required=True)
-    parser.add_argument("--duration", type=float, required=True)
-    parser.add_argument("--fps", type=int, required=True)
-    parser.add_argument("--output", required=True)
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    zoom = subparsers.add_parser("zoom")
+    zoom.add_argument("outer")
+    zoom.add_argument("inner")
+    zoom.add_argument("--scale", type=float, required=True)
+    zoom.add_argument("--center-x", type=float, required=True)
+    zoom.add_argument("--center-y", type=float, required=True)
+    zoom.add_argument("--duration", type=float, required=True)
+    zoom.add_argument("--fps", type=int, required=True)
+    zoom.add_argument("--output", required=True)
+
+    loop = subparsers.add_parser("loop")
+    loop.add_argument("project")
+    loop.add_argument("--duration", type=float, required=True)
+    loop.add_argument("--fps", type=int, required=True)
+    loop.add_argument("--output", required=True)
+
     args = parser.parse_args(argv)
-    render_zoom = RenderZoom()
     try:
+        if args.command == "loop":
+            render_chain = RenderChain()
+            render_chain.call(
+                project_path=args.project,
+                duration=args.duration,
+                fps=args.fps,
+                output_path=args.output,
+            )
+            return
+        render_zoom = RenderZoom()
         render_zoom.call(
             outer_path=args.outer,
             inner_path=args.inner,

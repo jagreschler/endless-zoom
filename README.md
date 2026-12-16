@@ -1,6 +1,8 @@
 # endless-zoom
 
-This tool builds a short video that zooms from one picture into a smaller picture inside it.
+This tool builds a video that zooms through a chain of pictures and loops back to the start.
+
+It can also zoom from one picture into one smaller picture.
 
 ## Setup
 
@@ -12,9 +14,53 @@ Run `pip install -e ".[test]"`.
 
 Run `pytest` to check the rules.
 
-## Command
+## Loop command
 
-`endless-zoom` reads an outer image and an inner image and writes a zoom MP4.
+`endless-zoom loop PROJECT` reads a chain of pictures and writes one looping zoom MP4.
+
+`PROJECT` is the path of the project file.
+
+`--duration` sets how many seconds one trip around the chain lasts.
+
+`--fps` sets how many frames play each second.
+
+`--output` sets the path of the MP4 to write.
+
+## Project file
+
+The project file is JSON.
+
+`images` lists the pictures from the outermost to the innermost.
+
+`path` is the picture file, relative to the project file.
+
+`scale` sets how big this picture is inside the previous picture.
+
+`center_x` sets this picture's center across the previous picture, from 0 to 1.
+
+`center_y` sets this picture's center down the previous picture, from 0 to 1.
+
+The first picture's `scale`, `center_x`, and `center_y` say where it sits inside the last picture, so the zoom can return to the start.
+
+Every picture must be the same even width and height as the first picture.
+
+## Project example
+
+`endless-zoom loop chain.json --duration 6 --fps 30 --output loop.mp4`
+
+```json
+{
+  "images": [
+    {"path": "outer.png", "scale": 0.4, "center_x": 0.5, "center_y": 0.5},
+    {"path": "middle.png", "scale": 0.4, "center_x": 0.5, "center_y": 0.5},
+    {"path": "inner.png", "scale": 0.45, "center_x": 0.52, "center_y": 0.5}
+  ]
+}
+```
+
+## Zoom command
+
+`endless-zoom zoom OUTER INNER` reads an outer image and an inner image and writes a zoom MP4.
 
 `OUTER` is the path of the picture the zoom starts on.
 
@@ -34,7 +80,7 @@ Run `pytest` to check the rules.
 
 ## Example
 
-`endless-zoom outer.png inner.png --scale 0.4 --center-x 0.5 --center-y 0.5 --duration 4 --fps 30 --output zoom.mp4`
+`endless-zoom zoom outer.png inner.png --scale 0.4 --center-x 0.5 --center-y 0.5 --duration 4 --fps 30 --output zoom.mp4`
 
 ## Rules
 

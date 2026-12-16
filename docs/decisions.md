@@ -76,8 +76,34 @@ Release notes are the pull request section "What this does and why", plus the pu
 
 This project does not use a `develop` branch. Feature branches start from `main`.
 
-## This pull request stops at two pictures
+## A chain is one circle of hops
 
-The placement is the scale and center you pass in.
+The pictures are listed from the outermost to the innermost.
 
-Finding that spot with OpenCV, a crossfade, a chain of pictures, and a folder command come later.
+Each picture says where it sits inside the previous picture.
+
+The first picture says where it sits inside the last picture.
+
+That last hop is what lets the video loop.
+
+Frame `i` of a chain uses progress `i / frame count` around the circle.
+
+The frame after the last frame is the first frame, and the step across that join matches the step between other frames.
+
+The two-image command still uses `i / (frame count - 1)` and ends on the inner picture.
+
+Each hop zooms from the current picture into the next picture with the rest of the chain already drawn inside it.
+
+That nest keeps going, wrapping around the list, until the next picture would be smaller than one pixel.
+
+The hop back to the first picture uses that same nest. There is no separate rule for the join.
+
+Frames are still drawn one at a time.
+
+The nested picture for each hop is drawn once, before those frames, because it does not change during a hop.
+
+## Alignment comes later
+
+The scale and center are still written by hand.
+
+Finding that spot with OpenCV, a crossfade, and a folder command come later.
