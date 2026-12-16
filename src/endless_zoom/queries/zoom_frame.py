@@ -1,8 +1,10 @@
 from PIL import Image
 
+from endless_zoom.queries.feather_mask import FeatherMask
 from endless_zoom.queries.view_geometry import ViewGeometry
 
 RESAMPLE = Image.Resampling.LANCZOS
+FEATHER_SHARE = 0.12
 
 
 def round_box(box):
@@ -31,5 +33,18 @@ class ZoomFrame:
         destination_width = destination[2] - destination[0]
         destination_height = destination[3] - destination[1]
         overlay = inner.resize((destination_width, destination_height), RESAMPLE)
-        frame.paste(overlay, (destination[0], destination[1]))
+        margin = min(
+            destination[0],
+            destination[1],
+            width - destination[2],
+            height - destination[3],
+        )
+        feather = min(FEATHER_SHARE * min(destination_width, destination_height), margin)
+        feather_mask = FeatherMask()
+        mask = feather_mask.call(
+            width=destination_width,
+            height=destination_height,
+            feather=feather,
+        )
+        frame.paste(overlay, (destination[0], destination[1]), mask)
         return frame

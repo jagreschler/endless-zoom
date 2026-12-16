@@ -39,8 +39,21 @@ def test_first_frame_pastes_the_inner_image_at_its_placement():
         x += 1
     frame = frame_at(outer, inner, t=0)
     placed = inner.resize((40, 40), Image.Resampling.LANCZOS)
-    region = frame.crop((20, 20, 60, 60))
-    assert region.tobytes() == placed.tobytes()
+    region = frame.crop((28, 28, 52, 52))
+    expected = placed.crop((8, 8, 32, 32))
+    assert region.tobytes() == expected.tobytes()
+
+
+def test_the_inner_edge_blends_into_the_outer_image():
+    outer = solid((80, 80), (240, 20, 20))
+    inner = solid((80, 80), (20, 20, 240))
+    frame = frame_at(outer, inner, t=0, scale=0.5)
+    center = frame.getpixel((40, 40))
+    edge = frame.getpixel((20, 40))
+    assert center[2] > edge[2]
+    assert edge[0] > center[0]
+    assert edge != (240, 20, 20)
+    assert edge != center
 
 
 def test_last_frame_matches_the_inner_image():
