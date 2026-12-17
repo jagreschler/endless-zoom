@@ -62,9 +62,13 @@ A query answers a question and leaves the files alone.
 
 `BlendFrame` returns one frame of the slideshow. File: `src/endless_zoom/queries/blend_frame.py`.
 
+`GuiStyle` returns the page's CSS. File: `src/endless_zoom/queries/gui_style.py`.
+
 `GuiPage` returns the browser page. File: `src/endless_zoom/queries/gui_page.py`.
 
 `GuiScript` returns the page's script. File: `src/endless_zoom/queries/gui_script.py`.
+
+`GuiRender` returns the part of that script that posts the photos and shows the video. File: `src/endless_zoom/queries/gui_render.py`.
 
 ## Null Object
 

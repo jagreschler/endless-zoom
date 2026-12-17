@@ -152,6 +152,8 @@ The page posts the photos to `RenderBlend` and shows the MP4 in the browser.
 
 Each photo's filename is shown under the picture, so the order is easy to read.
 
+The page opens with four numbered steps. Each card shows its place in line. Arrows and dragging change that order. Up and Down were easy to mix up.
+
 ## A folder becomes a project file
 
 `endless-zoom init` lists the pictures in one folder.

@@ -116,6 +116,8 @@ Click a photo to choose the spot the zoom settles on.
 
 Each photo's filename is shown under its picture so you can see the order.
 
+The page numbers each photo and lets you drag a card, or use the arrows, to set the order.
+
 ## Align command
 
 `endless-zoom align PROJECT` finds where each picture sits inside the previous one and writes that into the project file.
