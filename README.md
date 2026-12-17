@@ -6,6 +6,8 @@ It can also zoom from one picture into one smaller picture.
 
 It can also blend ordinary photos into a calm looping slideshow.
 
+It can also open a local page where you drop photos and render that slideshow.
+
 ## Setup
 
 Install Python 3.12.
@@ -99,6 +101,18 @@ Photos can be different sizes. The video uses the first photo's size, and each o
 The zoom eases in and out of each photo.
 
 The project needs at least 2 photos.
+
+## Gui command
+
+`endless-zoom gui` opens a page on this computer where you add photos and render a blend.
+
+`--port` sets the port the page listens on, and it defaults to 0 so the computer picks a free port.
+
+`--no-browser` prints the page address and leaves the browser closed.
+
+The page listens on 127.0.0.1 only.
+
+Click a photo to choose the spot the zoom settles on.
 
 ## Align command
 

@@ -6,6 +6,7 @@ from endless_zoom.commands.init_project import InitProject
 from endless_zoom.commands.render_blend import RenderBlend
 from endless_zoom.commands.render_chain import RenderChain
 from endless_zoom.commands.render_zoom import RenderZoom
+from endless_zoom.commands.serve_gui import ServeGui
 from endless_zoom.errors.zoom_error import ZoomError
 
 
@@ -43,6 +44,10 @@ def main(argv=None):
     blend.add_argument("--fps", type=int, default=24)
     blend.add_argument("--output", required=True)
 
+    gui = subparsers.add_parser("gui")
+    gui.add_argument("--port", type=int, default=0)
+    gui.add_argument("--no-browser", action="store_true")
+
     args = parser.parse_args(argv)
     try:
         if args.command == "init":
@@ -56,6 +61,11 @@ def main(argv=None):
         if args.command == "align":
             align_project = AlignProject()
             align_project.call(project_path=args.project)
+            return
+        if args.command == "gui":
+            serve_gui = ServeGui()
+            open_browser = args.no_browser is False
+            serve_gui.call(port=args.port, open_browser=open_browser)
             return
         if args.command == "blend":
             render_blend = RenderBlend()
