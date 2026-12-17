@@ -1,5 +1,10 @@
+from endless_zoom.queries.ease import Ease
+
+
 class ViewGeometry:
     def call(self, outer_width, outer_height, scale, center_x, center_y, t):
+        ease = Ease()
+        progress = ease.call(t=t)
         inner_width = scale * outer_width
         inner_height = scale * outer_height
         inner_center_x = center_x * outer_width
@@ -9,7 +14,7 @@ class ViewGeometry:
         inner_right = inner_left + inner_width
         inner_bottom = inner_top + inner_height
 
-        shown = scale ** t
+        shown = scale ** progress
         blend = (1 - shown) / (1 - scale)
 
         crop_left = inner_left * blend

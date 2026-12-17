@@ -4,6 +4,8 @@ Zoom from an outer image into an inner image and write an MP4. Code: `src/endles
 
 Exponential crop from the whole outer image to the inner rectangle. Code: `src/endless_zoom/queries/view_geometry.py`. Test: `tests/test_view_geometry.py`.
 
+Ease the zoom so a hop starts and ends slower than its middle. Code: `src/endless_zoom/queries/ease.py`, `src/endless_zoom/queries/view_geometry.py`, `src/endless_zoom/queries/cover_window.py`. Test: `tests/test_ease.py`.
+
 Build one frame by scaling a fractional crop of the outer image and pasting the inner image with a soft edge. Code: `src/endless_zoom/queries/zoom_frame.py`, `src/endless_zoom/queries/feather_mask.py`. Test: `tests/test_zoom_frame.py`, `tests/test_chain.py`.
 
 Keep the crop center moving one way from frame to frame. Code: `src/endless_zoom/queries/view_geometry.py`. Test: `tests/test_view_geometry.py`.

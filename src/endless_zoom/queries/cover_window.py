@@ -1,3 +1,5 @@
+from endless_zoom.queries.ease import Ease
+
 ZOOM_END = 0.7
 
 
@@ -11,11 +13,13 @@ class CoverWindow:
         else:
             full_width = float(image_width)
             full_height = image_width / frame_aspect
-        share = 1 - t * (1 - ZOOM_END)
+        ease = Ease()
+        progress = ease.call(t=t)
+        share = 1 - progress * (1 - ZOOM_END)
         window_width = full_width * share
         window_height = full_height * share
-        center_px = (0.5 + (center_x - 0.5) * t) * image_width
-        center_py = (0.5 + (center_y - 0.5) * t) * image_height
+        center_px = (0.5 + (center_x - 0.5) * progress) * image_width
+        center_py = (0.5 + (center_y - 0.5) * progress) * image_height
         left = center_px - window_width / 2
         top = center_py - window_height / 2
         max_left = image_width - window_width

@@ -96,6 +96,8 @@ The loop command needs every picture to match the first picture's even width and
 
 Photos can be different sizes. The video uses the first photo's size, and each other photo is cropped to fill that frame.
 
+The zoom eases in and out of each photo.
+
 The project needs at least 2 photos.
 
 ## Align command
@@ -145,6 +147,8 @@ The outer picture's width and height have to be even numbers.
 `duration` times `fps` has to be a whole number of at least 2.
 
 The video is H.264, pixel format yuv420p.
+
+The zoom eases in and out, so each hop starts and ends slower than its middle.
 
 If ffmpeg is missing, the command prints `ffmpeg is not installed` and exits 1.
 
