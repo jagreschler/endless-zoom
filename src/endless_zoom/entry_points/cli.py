@@ -3,6 +3,7 @@ import sys
 
 from endless_zoom.commands.align_project import AlignProject
 from endless_zoom.commands.init_project import InitProject
+from endless_zoom.commands.render_blend import RenderBlend
 from endless_zoom.commands.render_chain import RenderChain
 from endless_zoom.commands.render_zoom import RenderZoom
 from endless_zoom.errors.zoom_error import ZoomError
@@ -36,6 +37,12 @@ def main(argv=None):
     init.add_argument("--reverse", action="store_true")
     init.add_argument("--project", default="project.json")
 
+    blend = subparsers.add_parser("blend")
+    blend.add_argument("project")
+    blend.add_argument("--seconds-per-photo", type=float, default=5)
+    blend.add_argument("--fps", type=int, default=24)
+    blend.add_argument("--output", required=True)
+
     args = parser.parse_args(argv)
     try:
         if args.command == "init":
@@ -49,6 +56,15 @@ def main(argv=None):
         if args.command == "align":
             align_project = AlignProject()
             align_project.call(project_path=args.project)
+            return
+        if args.command == "blend":
+            render_blend = RenderBlend()
+            render_blend.call(
+                project_path=args.project,
+                seconds_per_photo=args.seconds_per_photo,
+                fps=args.fps,
+                output_path=args.output,
+            )
             return
         if args.command == "loop":
             render_chain = RenderChain()

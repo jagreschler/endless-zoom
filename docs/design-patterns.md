@@ -8,6 +8,8 @@ A command is a verb class with one `call` method and keyword arguments.
 
 `RenderChain` writes a looping chain MP4. File: `src/endless_zoom/commands/render_chain.py`.
 
+`RenderBlend` writes a looping slideshow of ordinary photos. File: `src/endless_zoom/commands/render_blend.py`.
+
 `EncodeMp4` pipes frames to ffmpeg. File: `src/endless_zoom/commands/encode_mp4.py`.
 
 `AlignProject` writes scale and center back into the project file. File: `src/endless_zoom/commands/align_project.py`.
@@ -46,11 +48,23 @@ A query answers a question and leaves the files alone.
 
 `FeatherMask` returns the soft edge for a pasted picture, or a fully opaque mask when there is nothing to fade. File: `src/endless_zoom/queries/feather_mask.py`.
 
+`BlendPhotos` returns each photo path and zoom spot. A missing spot is the middle. File: `src/endless_zoom/queries/blend_photos.py`.
+
+`BlendStep` returns which photo a frame is on, and how far through that hop it is. The last frame is the first photo again. File: `src/endless_zoom/queries/blend_step.py`.
+
+`CoverWindow` returns the crop that fills the frame and tightens on the spot. File: `src/endless_zoom/queries/cover_window.py`.
+
+`FadeWeight` returns how much of the next photo is showing. File: `src/endless_zoom/queries/fade_weight.py`.
+
+`BlendFrame` returns one frame of the slideshow. File: `src/endless_zoom/queries/blend_frame.py`.
+
 ## Null Object
 
 `FeatherMask` returns a fully opaque mask when the fade width is under one pixel. `ZoomFrame` always pastes with that mask.
 
 `ExistingProject` returns `{"images": []}` when the project file is missing. `InitProject` always merges into that data.
+
+`BlendPhotos` always returns `center_x` and `center_y`. A missing center is 0.5.
 
 `MissingEncoder` has the same `call` as `EncodeMp4`.
 
@@ -68,7 +82,7 @@ File: `src/endless_zoom/queries/encoder_choice.py`.
 
 ## Thin entry
 
-The CLI reads arguments and calls `RenderZoom`, `RenderChain`, `AlignProject`, or `InitProject`.
+The CLI reads arguments and calls `RenderZoom`, `RenderChain`, `RenderBlend`, `AlignProject`, or `InitProject`.
 
 It catches `ZoomError`, prints the message, and exits 1.
 
