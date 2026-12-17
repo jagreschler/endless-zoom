@@ -72,6 +72,7 @@ function draw() {
     card.addEventListener("drop", (event) => {
       event.preventDefault();
       event.stopPropagation();
+      card.classList.remove("over");
       move(dragged, index - dragged);
       dragged = null;
     });
