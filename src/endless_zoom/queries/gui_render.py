@@ -34,7 +34,7 @@ async function render() {
     video.hidden = false;
     video.src = clipUrl;
     download.href = clipUrl;
-    download.download = "blend.mp4";
+    download.download = "endless-zoom.mp4";
     download.hidden = false;
     download.textContent = "Download";
   } finally {

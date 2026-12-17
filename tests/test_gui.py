@@ -11,8 +11,8 @@ from PIL import Image
 from endless_zoom.commands.serve_gui import ServeGui
 
 
-def png_b64(color):
-    image = Image.new("RGB", (16, 16), color)
+def png_b64(color, size=(16, 16)):
+    image = Image.new("RGB", size, color)
     buffer = BytesIO()
     image.save(buffer, format="PNG")
     encoded = base64.b64encode(buffer.getvalue())
@@ -75,6 +75,26 @@ def test_two_photos_render_an_mp4():
         "photos": [
             {"data": png_b64((200, 20, 20)), "center_x": 0.4, "center_y": 0.6},
             {"data": png_b64((20, 20, 200))},
+        ],
+    }
+    try:
+        status, content_type, body = request(port, "/render", payload)
+        assert status == 200
+        assert content_type == "video/mp4"
+        assert b"ftyp" in body[:32]
+    finally:
+        serve_gui.server.shutdown()
+
+
+def test_mixed_sizes_and_a_corner_click_still_render():
+    serve_gui = start_server()
+    port = serve_gui.server.server_address[1]
+    payload = {
+        "seconds_per_photo": 0.5,
+        "fps": 4,
+        "photos": [
+            {"data": png_b64((180, 40, 20), (31, 20)), "center_x": 0.0, "center_y": 0.0},
+            {"data": png_b64((20, 40, 180), (22, 48))},
         ],
     }
     try:

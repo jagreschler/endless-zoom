@@ -1,6 +1,6 @@
 from http.server import BaseHTTPRequestHandler
 
-from endless_zoom.commands.blend_upload import BlendUpload
+from endless_zoom.commands.render_upload import RenderUpload
 from endless_zoom.errors.zoom_error import ZoomError
 from endless_zoom.queries.gui_page import GuiPage
 from endless_zoom.queries.gui_script import GuiScript
@@ -26,9 +26,9 @@ class GuiHandler(BaseHTTPRequestHandler):
             return
         length = int(self.headers.get("Content-Length", "0"))
         body = self.rfile.read(length)
-        blend_upload = BlendUpload()
+        render_upload = RenderUpload()
         try:
-            video = blend_upload.call(body=body)
+            video = render_upload.call(body=body)
         except ZoomError as error:
             message = error.message.encode()
             self._send(400, "text/plain; charset=utf-8", message)

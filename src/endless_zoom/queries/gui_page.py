@@ -16,10 +16,11 @@ class GuiPage:
 </head>
 <body>
 <h1>Endless zoom</h1>
+<p>The photos zoom into each other and loop, with no fade between them.</p>
 <ol>
 <li>Add 2 or more photos (drop them in the box or click Choose Files).</li>
 <li>Set the order using the ← / → buttons or by dragging a card.</li>
-<li>Click anywhere on a photo to move its zoom crosshair (+).</li>
+<li>Click a photo to aim the zoom. The dashed box is where the next photo appears.</li>
 <li>Adjust timing if you want, then click Render.</li>
 </ol>
 <div id="drop">
