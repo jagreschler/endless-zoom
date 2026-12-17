@@ -150,6 +150,8 @@ The server listens on `127.0.0.1` only. Port `0` asks the computer for a free po
 
 The page posts the photos to `RenderBlend` and shows the MP4 in the browser.
 
+Each photo's filename is shown under the picture, so the order is easy to read.
+
 ## A folder becomes a project file
 
 `endless-zoom init` lists the pictures in one folder.
