@@ -30,6 +30,7 @@ function addFiles(fileList) {
     reader.onload = () => {
       const url = reader.result;
       photos.push({
+        name: file.name,
         url: url,
         data: String(url).split(",")[1],
         centerX: 0.5,
@@ -61,6 +62,8 @@ function draw() {
     mark.style.left = (photo.centerX * 100) + "%";
     mark.style.top = (photo.centerY * 100) + "%";
     frame.append(image, mark);
+    const caption = document.createElement("figcaption");
+    caption.textContent = photo.name;
     const controls = document.createElement("div");
     controls.className = "controls";
     const up = button("Up", () => move(index, -1));
@@ -70,7 +73,7 @@ function draw() {
       draw();
     });
     controls.append(up, down, remove);
-    card.append(frame, controls);
+    card.append(frame, caption, controls);
     list.append(card);
   });
 }

@@ -12,6 +12,7 @@ h1 { font-size: 1.4rem; }
 #photos { display: flex; flex-wrap: wrap; gap: 16px; }
 figure { margin: 0; background: white; padding: 8px; }
 .controls { display: flex; gap: 8px; margin-top: 8px; }
+figcaption { max-width: 220px; font-size: 0.85rem; margin-top: 6px; word-break: break-word; }
 .frame { position: relative; display: inline-block; cursor: crosshair; }
 .frame img { display: block; max-width: 220px; max-height: 150px; }
 .mark { position: absolute; width: 16px; height: 16px; transform: translate(-50%, -50%); pointer-events: none; }

@@ -114,6 +114,8 @@ The page listens on 127.0.0.1 only.
 
 Click a photo to choose the spot the zoom settles on.
 
+Each photo's filename is shown under its picture so you can see the order.
+
 ## Align command
 
 `endless-zoom align PROJECT` finds where each picture sits inside the previous one and writes that into the project file.
