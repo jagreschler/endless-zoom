@@ -18,7 +18,7 @@ A command is a verb class with one `call` method and keyword arguments.
 
 `ServeGui` listens on localhost and prints the page address. File: `src/endless_zoom/commands/serve_gui.py`.
 
-`BlendUpload` writes the posted photos and renders a blend. File: `src/endless_zoom/commands/blend_upload.py`.
+`RenderUpload` fits the posted photos to one size and writes a chain MP4. File: `src/endless_zoom/commands/render_upload.py`.
 
 ## Query
 
@@ -96,7 +96,7 @@ The CLI reads arguments and calls `RenderZoom`, `RenderChain`, `RenderBlend`, `S
 
 It catches `ZoomError`, prints the message, and exits 1.
 
-`GuiHandler` reads the HTTP request and calls `GuiPage`, `GuiScript`, or `BlendUpload`.
+`GuiHandler` reads the HTTP request and calls `GuiPage`, `GuiScript`, or `RenderUpload`.
 
 Files: `src/endless_zoom/entry_points/cli.py`, `src/endless_zoom/entry_points/gui_handler.py`, `src/endless_zoom/errors/zoom_error.py`.
 

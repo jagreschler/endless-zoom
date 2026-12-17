@@ -148,7 +148,11 @@ A toolkit such as Gradio or Streamlit would add a large install, and `pipx insta
 
 The server listens on `127.0.0.1` only. Port `0` asks the computer for a free port.
 
-The page posts the photos to `RenderBlend` and shows the MP4 in the browser.
+The page renders with `RenderChain`, the same continuous zoom as `endless-zoom loop`. There is no fade between photos.
+
+Every photo is cover-cropped to the first photo's even size, so mixed photos still share one frame.
+
+The next photo is 25 percent of that frame. A click near the edge is pulled inward so the next photo still fits.
 
 Each photo's filename is shown under the picture, so the order is easy to read.
 

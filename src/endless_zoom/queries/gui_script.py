@@ -7,6 +7,7 @@ class GuiScript:
         render = gui_render.call()
         cards = """const photos = [];
 let dragged = null;
+const portalEdge = 0.125;
 const drop = document.querySelector("#drop");
 const files = document.querySelector("#files");
 const list = document.querySelector("#photos");
@@ -84,15 +85,21 @@ function draw() {
     image.alt = photo.name;
     image.addEventListener("click", (event) => {
       const rect = image.getBoundingClientRect();
-      photo.centerX = (event.clientX - rect.left) / rect.width;
-      photo.centerY = (event.clientY - rect.top) / rect.height;
+      const rawX = (event.clientX - rect.left) / rect.width;
+      const rawY = (event.clientY - rect.top) / rect.height;
+      photo.centerX = Math.min(Math.max(rawX, portalEdge), 1 - portalEdge);
+      photo.centerY = Math.min(Math.max(rawY, portalEdge), 1 - portalEdge);
       draw();
     });
+    const portal = document.createElement("span");
+    portal.className = "portal";
+    portal.style.left = ((photo.centerX - portalEdge) * 100) + "%";
+    portal.style.top = ((photo.centerY - portalEdge) * 100) + "%";
     const mark = document.createElement("span");
     mark.className = "mark";
     mark.style.left = (photo.centerX * 100) + "%";
     mark.style.top = (photo.centerY * 100) + "%";
-    frame.append(image, mark);
+    frame.append(image, portal, mark);
     const title = document.createElement("div");
     title.className = "title";
     const order = document.createElement("span");

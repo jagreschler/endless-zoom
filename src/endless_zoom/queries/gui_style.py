@@ -13,6 +13,7 @@ figcaption { flex: 1; min-width: 0; font-size: 0.85rem; word-break: break-word; 
 .hint { margin: 4px 0 0; color: #555; font-size: 0.8rem; }
 .controls { display: flex; gap: 8px; margin-top: 8px; }
 .frame { position: relative; display: inline-block; cursor: crosshair; }
+.portal { position: absolute; width: 25%; height: 25%; box-sizing: border-box; border: 2px dashed white; box-shadow: 0 0 0 1px #111; pointer-events: none; }
 .frame img { display: block; width: 220px; height: auto; max-height: 150px; object-fit: contain; background: #eee; }
 .mark { position: absolute; width: 28px; height: 28px; border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 1px #111, inset 0 0 0 1px #111; transform: translate(-50%, -50%); pointer-events: none; }
 .mark::before, .mark::after { content: ""; position: absolute; background: white; box-shadow: 0 0 0 1px #111; }
