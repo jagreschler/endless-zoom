@@ -92,7 +92,7 @@ The loop command needs every picture to match the first picture's even width and
 
 `--output` sets the path of the MP4 to write.
 
-Each photo can name a `center_x` and `center_y` from 0 to 1. That spot is where the zoom settles. When you leave them out, the spot is the middle of the photo.
+`center_x` and `center_y` set the spot the zoom settles on, from 0 to 1, and a missing spot is the middle of the photo.
 
 Photos can be different sizes. The video uses the first photo's size, and each other photo is cropped to fill that frame.
 
