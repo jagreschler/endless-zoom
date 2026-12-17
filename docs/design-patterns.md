@@ -16,6 +16,10 @@ A command is a verb class with one `call` method and keyword arguments.
 
 `InitProject` writes a project file from a folder of pictures. File: `src/endless_zoom/commands/init_project.py`.
 
+`ServeGui` listens on localhost and prints the page address. File: `src/endless_zoom/commands/serve_gui.py`.
+
+`BlendUpload` writes the posted photos and renders a blend. File: `src/endless_zoom/commands/blend_upload.py`.
+
 ## Query
 
 A query answers a question and leaves the files alone.
@@ -58,6 +62,10 @@ A query answers a question and leaves the files alone.
 
 `BlendFrame` returns one frame of the slideshow. File: `src/endless_zoom/queries/blend_frame.py`.
 
+`GuiPage` returns the browser page. File: `src/endless_zoom/queries/gui_page.py`.
+
+`GuiScript` returns the page's script. File: `src/endless_zoom/queries/gui_script.py`.
+
 ## Null Object
 
 `FeatherMask` returns a fully opaque mask when the fade width is under one pixel. `ZoomFrame` always pastes with that mask.
@@ -80,11 +88,13 @@ File: `src/endless_zoom/queries/encoder_choice.py`.
 
 ## Thin entry
 
-The CLI reads arguments and calls `RenderZoom`, `RenderChain`, `RenderBlend`, `AlignProject`, or `InitProject`.
+The CLI reads arguments and calls `RenderZoom`, `RenderChain`, `RenderBlend`, `ServeGui`, `AlignProject`, or `InitProject`.
 
 It catches `ZoomError`, prints the message, and exits 1.
 
-Files: `src/endless_zoom/entry_points/cli.py`, `src/endless_zoom/errors/zoom_error.py`.
+`GuiHandler` reads the HTTP request and calls `GuiPage`, `GuiScript`, or `BlendUpload`.
+
+Files: `src/endless_zoom/entry_points/cli.py`, `src/endless_zoom/entry_points/gui_handler.py`, `src/endless_zoom/errors/zoom_error.py`.
 
 ## Desired state
 

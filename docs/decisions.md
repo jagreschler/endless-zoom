@@ -140,6 +140,16 @@ The slideshow uses the same step as the chain. Frame `i` is `i / frame count` ar
 
 A missing center is the middle of the photo, 0.5 and 0.5.
 
+## The page is the standard library server
+
+`endless-zoom gui` uses Python's `http.server`.
+
+A toolkit such as Gradio or Streamlit would add a large install, and `pipx install` should stay fast.
+
+The server listens on `127.0.0.1` only. Port `0` asks the computer for a free port.
+
+The page posts the photos to `RenderBlend` and shows the MP4 in the browser.
+
 ## A folder becomes a project file
 
 `endless-zoom init` lists the pictures in one folder.
