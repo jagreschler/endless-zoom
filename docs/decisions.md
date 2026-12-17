@@ -122,6 +122,22 @@ The band is at most 12 percent of the pasted picture, and it is never wider than
 
 When the paste fills the frame, that band is gone, so the end of a hop is the same picture the next hop starts on.
 
+## Ordinary photos blend instead of nesting
+
+`endless-zoom blend` is for photos that are not pictures inside other pictures.
+
+The video frame is the first photo's size, the same rule as the other commands. You choose the frame by choosing that photo. A fixed size such as 1920x1080 would ignore the pictures you have.
+
+Each other photo is scaled until it covers that frame, and the extra width or height is cut off. Bars around a photo would zoom with it.
+
+The crop starts on that full cover and tightens in a straight line until the window is 70 percent as wide, centered on the photo's spot.
+
+The next photo fades in with `cv2.addWeighted` over the second half of the hop, from fully hidden to fully shown.
+
+The slideshow uses the same step as the chain. Frame `i` is `i / frame count` around the photos, so the frame after the last frame is the first frame and no frame is repeated. The last frame is still the last photo fading toward the first.
+
+A missing center is the middle of the photo, 0.5 and 0.5.
+
 ## A folder becomes a project file
 
 `endless-zoom init` lists the pictures in one folder.

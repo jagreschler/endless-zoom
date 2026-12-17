@@ -4,6 +4,8 @@ This tool builds a video that zooms through a chain of pictures and loops back t
 
 It can also zoom from one picture into one smaller picture.
 
+It can also blend ordinary photos into a calm looping slideshow.
+
 ## Setup
 
 Install Python 3.12.
@@ -62,7 +64,7 @@ The project file is JSON.
 
 The first picture's `scale`, `center_x`, and `center_y` say where it sits inside the last picture, so the zoom can return to the start.
 
-Every picture must be the same even width and height as the first picture.
+The loop command needs every picture to match the first picture's even width and height.
 
 ## Project example
 
@@ -77,6 +79,24 @@ Every picture must be the same even width and height as the first picture.
   ]
 }
 ```
+
+## Blend command
+
+`endless-zoom blend PROJECT` reads ordinary photos and writes a looping slideshow MP4.
+
+`PROJECT` is the path of the project file.
+
+`--seconds-per-photo` sets how many seconds each photo stays on screen, and it defaults to 5.
+
+`--fps` sets how many frames play each second, and it defaults to 24.
+
+`--output` sets the path of the MP4 to write.
+
+`center_x` and `center_y` set the spot the zoom settles on, from 0 to 1, and a missing spot is the middle of the photo.
+
+Photos can be different sizes. The video uses the first photo's size, and each other photo is cropped to fill that frame.
+
+The project needs at least 2 photos.
 
 ## Align command
 
