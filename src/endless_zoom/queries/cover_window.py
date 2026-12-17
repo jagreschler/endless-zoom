@@ -20,12 +20,6 @@ class CoverWindow:
         top = center_py - window_height / 2
         max_left = image_width - window_width
         max_top = image_height - window_height
-        if left < 0:
-            left = 0
-        if top < 0:
-            top = 0
-        if left > max_left:
-            left = max_left
-        if top > max_top:
-            top = max_top
+        left = min(max(left, 0), max_left)
+        top = min(max(top, 0), max_top)
         return (left, top, left + window_width, top + window_height)

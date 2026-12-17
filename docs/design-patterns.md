@@ -28,7 +28,7 @@ A query answers a question and leaves the files alone.
 
 `PlacementIssue` returns a problem sentence, or nothing when the placement fits. File: `src/endless_zoom/queries/placement_issue.py`.
 
-`ChainStep` returns which hop a frame is on, and how far through that hop it is. File: `src/endless_zoom/queries/chain_step.py`.
+`ChainStep` returns which hop a frame is on, and how far through that hop it is. `RenderChain` and `RenderBlend` both use it. File: `src/endless_zoom/queries/chain_step.py`.
 
 `ChainFrame` returns one frame of the looping chain. File: `src/endless_zoom/queries/chain_frame.py`.
 
@@ -50,8 +50,6 @@ A query answers a question and leaves the files alone.
 
 `BlendPhotos` returns each photo path and zoom spot. A missing spot is the middle. File: `src/endless_zoom/queries/blend_photos.py`.
 
-`BlendStep` returns which photo a frame is on, and how far through that hop it is. The last frame is the first photo again. File: `src/endless_zoom/queries/blend_step.py`.
-
 `CoverWindow` returns the crop that fills the frame and tightens on the spot. File: `src/endless_zoom/queries/cover_window.py`.
 
 `FadeWeight` returns how much of the next photo is showing. File: `src/endless_zoom/queries/fade_weight.py`.
@@ -63,8 +61,6 @@ A query answers a question and leaves the files alone.
 `FeatherMask` returns a fully opaque mask when the fade width is under one pixel. `ZoomFrame` always pastes with that mask.
 
 `ExistingProject` returns `{"images": []}` when the project file is missing. `InitProject` always merges into that data.
-
-`BlendPhotos` always returns `center_x` and `center_y`. A missing center is 0.5.
 
 `MissingEncoder` has the same `call` as `EncodeMp4`.
 

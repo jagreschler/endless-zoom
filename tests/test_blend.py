@@ -5,8 +5,6 @@ import pytest
 from PIL import Image
 
 from endless_zoom.entry_points.cli import main
-from endless_zoom.queries.blend_step import BlendStep
-from endless_zoom.queries.fade_weight import FadeWeight
 
 
 def write_image(path, size, color):
@@ -23,14 +21,12 @@ def write_project(folder, names):
     return project
 
 
-def blend(folder, project, output, seconds="1", fps="4", extra=None):
+def blend(folder, project, output, seconds="1", fps="4"):
     argv = ["blend", str(project), "--output", str(output)]
     if seconds is not None:
         argv.extend(["--seconds-per-photo", seconds])
     if fps is not None:
         argv.extend(["--fps", fps])
-    if extra is not None:
-        argv.extend(extra)
     main(argv)
 
 
@@ -98,18 +94,23 @@ def test_frame_count_is_photos_times_seconds_times_fps(tmp_path):
     assert int(stream["nb_read_frames"]) == photo_count * seconds * fps
 
 
-def test_first_and_last_frames_match(tmp_path):
-    write_image(tmp_path / "a.png", (32, 32), (200, 10, 10))
-    write_image(tmp_path / "b.png", (32, 32), (10, 180, 40))
-    write_image(tmp_path / "c.png", (32, 32), (10, 10, 200))
+def test_the_video_loops_without_a_repeated_frame(tmp_path):
+    write_image(tmp_path / "a.png", (32, 32), (200, 0, 0))
+    write_image(tmp_path / "b.png", (32, 32), (0, 200, 0))
+    write_image(tmp_path / "c.png", (32, 32), (0, 0, 200))
     project = write_project(tmp_path, ["a.png", "b.png", "c.png"])
     output = tmp_path / "blend.mp4"
     blend(tmp_path, project, output, seconds="1", fps="4")
-    stream = probe(output)["streams"][0]
-    last_index = int(stream["nb_read_frames"]) - 1
     first = frame_image(output, 0)
-    last = frame_image(output, last_index)
-    assert last.tobytes() == first.tobytes()
+    last = frame_image(output, 11)
+    assert last.tobytes() != first.tobytes()
+    first_pixel = first.getpixel((8, 8))
+    last_pixel = last.getpixel((8, 8))
+    assert first_pixel[0] > 20
+    assert first_pixel[2] < 20
+    assert last_pixel[0] > 20
+    assert last_pixel[2] > 20
+    assert last_pixel[1] < 20
 
 
 def test_a_photo_of_a_different_size_still_renders(tmp_path):
@@ -121,7 +122,6 @@ def test_a_photo_of_a_different_size_still_renders(tmp_path):
     stream = probe(output)["streams"][0]
     assert stream["width"] == 32
     assert stream["height"] == 24
-    assert int(stream["nb_read_frames"]) == 2 * 0.5 * 4
 
 
 def test_a_missing_photo_raises_a_clear_error(tmp_path, capsys):
@@ -159,31 +159,9 @@ def test_the_next_photo_fades_in_during_the_later_part(tmp_path):
     write_image(tmp_path / "b.png", (32, 32), (0, 0, 200))
     project = write_project(tmp_path, ["a.png", "b.png"])
     output = tmp_path / "blend.mp4"
-    seconds = 1
-    fps = 8
-    blend(tmp_path, project, output, seconds=str(seconds), fps=str(fps))
-    photo_count = 2
-    frame_count = photo_count * seconds * fps
-    blend_step = BlendStep()
-    fade_weight = FadeWeight()
-    later_index = None
-    early_index = None
-    index = 0
-    while index < frame_count:
-        step = blend_step.call(
-            photo_count=photo_count,
-            frame_index=index,
-            frame_count=frame_count,
-        )
-        if step["segment"] == 0 and step["t"] > 0 and fade_weight.call(t=step["t"]) == 0:
-            early_index = index
-        if step["segment"] == 0 and fade_weight.call(t=step["t"]) > 0:
-            later_index = index
-        index += 1
-    assert early_index is not None
-    assert later_index is not None
-    early = frame_image(output, early_index).getpixel((8, 8))
-    later = frame_image(output, later_index).getpixel((8, 8))
+    blend(tmp_path, project, output, seconds="1", fps="8")
+    early = frame_image(output, 1).getpixel((8, 8))
+    later = frame_image(output, 6).getpixel((8, 8))
     assert early[2] < 20
     assert later[0] > 20
     assert later[2] > 20

@@ -5,7 +5,7 @@ from PIL import Image
 from endless_zoom.errors.zoom_error import ZoomError
 from endless_zoom.queries.blend_frame import BlendFrame
 from endless_zoom.queries.blend_photos import BlendPhotos
-from endless_zoom.queries.blend_step import BlendStep
+from endless_zoom.queries.chain_step import ChainStep
 from endless_zoom.queries.encoder_choice import EncoderChoice
 from endless_zoom.queries.frame_count import FrameCount
 
@@ -40,13 +40,13 @@ class RenderBlend:
         if width % 2 != 0 or height % 2 != 0:
             raise ZoomError("image width and height must be even")
 
-        blend_step = BlendStep()
+        chain_step = ChainStep()
         blend_frame = BlendFrame()
 
         def frames():
             for index in range(count):
-                step = blend_step.call(
-                    photo_count=len(opened),
+                step = chain_step.call(
+                    image_count=len(opened),
                     frame_index=index,
                     frame_count=count,
                 )

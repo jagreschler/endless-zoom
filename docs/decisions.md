@@ -134,7 +134,7 @@ The crop starts on that full cover and tightens in a straight line until the win
 
 The next photo fades in with `cv2.addWeighted` over the second half of the hop, from fully hidden to fully shown.
 
-The last frame is the first photo again, so the file loops.
+The slideshow uses the same step as the chain. Frame `i` is `i / frame count` around the photos, so the frame after the last frame is the first frame and no frame is repeated. The last frame is still the last photo fading toward the first.
 
 A missing center is the middle of the photo, 0.5 and 0.5.
 
