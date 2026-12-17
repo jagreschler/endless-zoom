@@ -20,6 +20,8 @@ A command is a verb class with one `call` method and keyword arguments.
 
 A query answers a question and leaves the files alone.
 
+`Ease` returns a smoothed hop time that is still 0 at the start and 1 at the end. File: `src/endless_zoom/queries/ease.py`.
+
 `ViewGeometry` returns the crop and the paste rectangle. File: `src/endless_zoom/queries/view_geometry.py`.
 
 `ZoomFrame` returns one picture. File: `src/endless_zoom/queries/zoom_frame.py`.

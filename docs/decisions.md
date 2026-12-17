@@ -4,9 +4,11 @@
 
 Frame time `t` runs from 0 on the first frame to 1 on the last frame.
 
-The visible window's width is the outer width times `scale` to the power of `t`.
+That time is eased with `3t^2 - 2t^3` before it drives the crop. The zoom starts slow, speeds up, and slows down again.
 
-That ratio is what makes the zoom feel like a steady speed.
+The eased time is still 0 at the start of a hop and 1 at the end, so the pictures still meet.
+
+The visible window's width is the outer width times `scale` to the power of that eased time.
 
 ## The window starts on the whole outer picture
 
@@ -130,7 +132,7 @@ The video frame is the first photo's size, the same rule as the other commands. 
 
 Each other photo is scaled until it covers that frame, and the extra width or height is cut off. Bars around a photo would zoom with it.
 
-The crop starts on that full cover and tightens in a straight line until the window is 70 percent as wide, centered on the photo's spot.
+The crop starts on that full cover and tightens until the window is 70 percent as wide, centered on the photo's spot. The same ease slows the start and the end of that move.
 
 The next photo fades in with `cv2.addWeighted` over the second half of the hop, from fully hidden to fully shown.
 
