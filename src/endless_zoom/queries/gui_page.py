@@ -36,7 +36,7 @@ video { max-width: 100%; margin-top: 12px; }
 <label>Frames per second <input id="fps" type="number" value="24" min="1" step="1"></label>
 <p><button id="render" type="button">Render</button></p>
 <p id="error"></p>
-<video id="video" controls hidden></video>
+<video id="video" controls loop hidden></video>
 <p><a id="download" hidden>Download</a></p>
 <script src="/app.js"></script>
 </body>

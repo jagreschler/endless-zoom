@@ -18,7 +18,7 @@ Zoom through a chain and loop back to the first picture. Code: `src/endless_zoom
 
 Read the command line and call the render, blend, gui, align, or init command. Code: `src/endless_zoom/entry_points/cli.py`. Test: `tests/test_render_zoom.py`, `tests/test_chain.py`, `tests/test_blend.py`, `tests/test_gui.py`, `tests/test_align.py`, `tests/test_init.py`.
 
-Open a local page that renders a blend from dropped photos. Code: `src/endless_zoom/commands/serve_gui.py`, `src/endless_zoom/commands/gui_handler.py`, `src/endless_zoom/commands/blend_upload.py`, `src/endless_zoom/queries/gui_page.py`, `src/endless_zoom/queries/gui_script.py`. Test: `tests/test_gui.py`.
+Open a local page that renders a blend from dropped photos. Code: `src/endless_zoom/commands/serve_gui.py`, `src/endless_zoom/entry_points/gui_handler.py`, `src/endless_zoom/commands/blend_upload.py`, `src/endless_zoom/queries/gui_page.py`, `src/endless_zoom/queries/gui_script.py`. Test: `tests/test_gui.py`.
 
 Blend ordinary photos into a looping slideshow. Code: `src/endless_zoom/commands/render_blend.py`, `src/endless_zoom/queries/blend_photos.py`, `src/endless_zoom/queries/chain_step.py`, `src/endless_zoom/queries/blend_frame.py`, `src/endless_zoom/queries/cover_window.py`, `src/endless_zoom/queries/fade_weight.py`. Test: `tests/test_blend.py`.
 

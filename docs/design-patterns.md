@@ -94,7 +94,7 @@ It catches `ZoomError`, prints the message, and exits 1.
 
 `GuiHandler` reads the HTTP request and calls `GuiPage`, `GuiScript`, or `BlendUpload`.
 
-Files: `src/endless_zoom/entry_points/cli.py`, `src/endless_zoom/commands/gui_handler.py`, `src/endless_zoom/errors/zoom_error.py`.
+Files: `src/endless_zoom/entry_points/cli.py`, `src/endless_zoom/entry_points/gui_handler.py`, `src/endless_zoom/errors/zoom_error.py`.
 
 ## Desired state
 

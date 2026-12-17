@@ -7,13 +7,6 @@ from endless_zoom.commands.render_blend import RenderBlend
 from endless_zoom.errors.zoom_error import ZoomError
 
 
-def center(photo, key):
-    value = photo.get(key)
-    if value is None:
-        return 0.5
-    return value
-
-
 class BlendUpload:
     def call(self, body):
         try:
@@ -42,13 +35,14 @@ class BlendUpload:
                     raise ZoomError("could not read the photos") from None
                 path = root / name
                 path.write_bytes(raw)
-                images.append(
-                    {
-                        "path": name,
-                        "center_x": center(photo, "center_x"),
-                        "center_y": center(photo, "center_y"),
-                    }
-                )
+                image = {"path": name}
+                center_x = photo.get("center_x")
+                center_y = photo.get("center_y")
+                if center_x is not None:
+                    image["center_x"] = center_x
+                if center_y is not None:
+                    image["center_y"] = center_y
+                images.append(image)
             project = root / "project.json"
             project.write_text(json.dumps({"images": images}))
             output = root / "blend.mp4"

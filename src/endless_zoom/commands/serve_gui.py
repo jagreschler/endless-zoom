@@ -1,7 +1,7 @@
 import webbrowser
 from http.server import ThreadingHTTPServer
 
-from endless_zoom.commands.gui_handler import GuiHandler
+from endless_zoom.entry_points.gui_handler import GuiHandler
 
 
 class ServeGui:
@@ -9,7 +9,12 @@ class ServeGui:
         self.server = ThreadingHTTPServer(("127.0.0.1", port), GuiHandler)
         host, chosen = self.server.server_address
         url = f"http://{host}:{chosen}"
-        print(url)
+        print(url, flush=True)
         if open_browser is True:
             webbrowser.open(url)
-        self.server.serve_forever()
+        try:
+            self.server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            self.server.server_close()
