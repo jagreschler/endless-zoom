@@ -1,6 +1,12 @@
+from endless_zoom.queries.gui_render import GuiRender
+
+
 class GuiScript:
     def call(self):
-        return """const photos = [];
+        gui_render = GuiRender()
+        render = gui_render.call()
+        cards = """const photos = [];
+let dragged = null;
 const drop = document.querySelector("#drop");
 const files = document.querySelector("#files");
 const list = document.querySelector("#photos");
@@ -12,16 +18,16 @@ files.addEventListener("change", () => {
   addFiles(files.files);
   files.value = "";
 });
-
 drop.addEventListener("dragover", (event) => {
   event.preventDefault();
 });
-
 drop.addEventListener("drop", (event) => {
   event.preventDefault();
+  if (dragged !== null) {
+    return;
+  }
   addFiles(event.dataTransfer.files);
 });
-
 document.querySelector("#render").addEventListener("click", render);
 
 function addFiles(fileList) {
@@ -46,11 +52,36 @@ function draw() {
   list.replaceChildren();
   photos.forEach((photo, index) => {
     const card = document.createElement("figure");
+    card.draggable = true;
+    card.addEventListener("dragstart", (event) => {
+      dragged = index;
+      event.dataTransfer.effectAllowed = "move";
+      event.dataTransfer.setData("text/plain", String(index));
+    });
+    card.addEventListener("dragend", () => {
+      dragged = null;
+    });
+    card.addEventListener("dragover", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      card.classList.add("over");
+    });
+    card.addEventListener("dragleave", () => {
+      card.classList.remove("over");
+    });
+    card.addEventListener("drop", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      card.classList.remove("over");
+      move(dragged, index - dragged);
+      dragged = null;
+    });
     const frame = document.createElement("div");
     frame.className = "frame";
     const image = document.createElement("img");
+    image.draggable = false;
     image.src = photo.url;
-    image.alt = "photo " + (index + 1);
+    image.alt = photo.name;
     image.addEventListener("click", (event) => {
       const rect = image.getBoundingClientRect();
       photo.centerX = (event.clientX - rect.left) / rect.width;
@@ -62,81 +93,50 @@ function draw() {
     mark.style.left = (photo.centerX * 100) + "%";
     mark.style.top = (photo.centerY * 100) + "%";
     frame.append(image, mark);
+    const title = document.createElement("div");
+    title.className = "title";
+    const order = document.createElement("span");
+    order.className = "order";
+    order.textContent = "#" + (index + 1);
     const caption = document.createElement("figcaption");
     caption.textContent = photo.name;
+    title.append(order, caption);
+    const hint = document.createElement("p");
+    hint.className = "hint";
+    hint.textContent = "Click photo to aim zoom";
     const controls = document.createElement("div");
     controls.className = "controls";
-    const up = button("Up", () => move(index, -1));
-    const down = button("Down", () => move(index, 1));
-    const remove = button("Remove", () => {
+    const earlier = button("←", "Move earlier", () => move(index, -1));
+    earlier.disabled = index === 0;
+    const later = button("→", "Move later", () => move(index, 1));
+    later.disabled = index === photos.length - 1;
+    const remove = button("Remove", "Remove", () => {
       photos.splice(index, 1);
       draw();
     });
-    controls.append(up, down, remove);
-    card.append(frame, caption, controls);
+    controls.append(earlier, later, remove);
+    card.append(frame, title, hint, controls);
     list.append(card);
   });
 }
 
-function button(label, action) {
+function button(label, name, action) {
   const node = document.createElement("button");
   node.type = "button";
   node.textContent = label;
+  node.setAttribute("aria-label", name);
   node.addEventListener("click", action);
   return node;
 }
 
 function move(index, step) {
   const next = index + step;
-  if (next < 0 || next >= photos.length) {
+  if (index === null || step === 0 || next < 0 || next >= photos.length) {
     return;
   }
-  const current = photos[index];
-  photos[index] = photos[next];
-  photos[next] = current;
+  const current = photos.splice(index, 1)[0];
+  photos.splice(next, 0, current);
   draw();
 }
-
-let clipUrl = "";
-
-async function render() {
-  const button = document.querySelector("#render");
-  error.textContent = "";
-  button.disabled = true;
-  button.textContent = "Rendering...";
-  try {
-    const payload = {
-      seconds_per_photo: Number(document.querySelector("#seconds").value),
-      fps: Number(document.querySelector("#fps").value),
-      photos: photos.map((photo) => ({
-        center_x: photo.centerX,
-        center_y: photo.centerY,
-        data: photo.data,
-      })),
-    };
-    const response = await fetch("/render", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    if (response.ok === false) {
-      error.textContent = await response.text();
-      return;
-    }
-    const blob = await response.blob();
-    if (clipUrl !== "") {
-      URL.revokeObjectURL(clipUrl);
-    }
-    clipUrl = URL.createObjectURL(blob);
-    video.hidden = false;
-    video.src = clipUrl;
-    download.href = clipUrl;
-    download.download = "blend.mp4";
-    download.hidden = false;
-    download.textContent = "Download";
-  } finally {
-    button.disabled = false;
-    button.textContent = "Render";
-  }
-}
 """
+        return cards + render
